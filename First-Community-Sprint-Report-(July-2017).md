@@ -1,14 +1,14 @@
 ## Participants 
 
-Trey Pendragon (Princeton University)
-Esmé Cowles (Princeton University)
-Justin Coyne (Stanford University)
-Noah Botimer (University of Michigan)
-Stuart Kenny (Trinity College)
-Michael Klein (Northwestern University)
-Brendan Quinn (Northwestern University)
-Chris Syversen (Northwestern University)
-Carrick Rogers (Northwestern University)
+- Trey Pendragon (Princeton University)
+- Esmé Cowles (Princeton University)
+- Justin Coyne (Stanford University)
+- Noah Botimer (University of Michigan)
+- Stuart Kenny (Trinity College)
+- Michael Klein (Northwestern University)
+- Brendan Quinn (Northwestern University)
+- Chris Syversen (Northwestern University)
+- Carrick Rogers (Northwestern University)
 
 ## Overview
 
