@@ -38,9 +38,10 @@ One of the key goals is demonstrate the ability to use a variety of options for 
 * Files:
   * Disk
   * Fedora
-  * Memory
+  * Memory (for fast tests)
 * Metadata:
   * Fedora
+  * Memory (for fast tests)
   * PostgreSQL
   * Solr
 
