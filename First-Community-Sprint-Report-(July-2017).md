@@ -34,7 +34,15 @@ Test coverage and Rubocop code linting reached 100% this sprint, keeping Valkyri
 
 ### Creation of An ActiveFedora Storage Adapter
 
-TBD, @Trey or @Justin?
+One of the key goals is demonstrate the ability to use a variety of options for metadata and file storage.  This sprint, we added an adapter that uses Fedora for storing files, bringing the options supported to:
+* Files:
+  * Disk
+  * Fedora
+  * Memory
+* Metadata:
+  * Fedora
+  * PostgreSQL
+  * Solr
 
 ### Support for Multiple Image Types
 
