@@ -1,6 +1,6 @@
 # [Benchmarker Script](https://github.com/samvera-labs/valkyrie/blob/master/script/benchmarker.rb)
 
-## 08/17/17 - raw_fedora_adapter branch
+## 08/15/17 - raw_fedora_adapter branch
 
 This run was done after introducing the raw fedora adapter.
 
