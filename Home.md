@@ -1,3 +1,4 @@
 # Tutorials
 
-* [Persistence & Queries](https://github.com/projecthydra-labs/valkyrie/wiki/Persistence-&-Queries)
+* [Persistence & Queries](Persistence-&-Queries)
+* [Storage & Files](Storage-&-Files)
