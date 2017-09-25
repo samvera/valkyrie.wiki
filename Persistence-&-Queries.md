@@ -9,7 +9,7 @@ A typical model declaration looks like this:
 # frozen_string_literal: true
 class Book < Valkyrie::Resource
   attribute :id, Valkyrie::Types::ID.optional
-  attribute :title, Valkyrie::Types::Set
+  attribute :title, Valkyrie::Types::Set.optional
   attribute :member_ids, Valkyrie::Types::Array
 end
 ```
