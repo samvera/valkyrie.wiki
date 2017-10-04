@@ -58,6 +58,13 @@ book.id # => #<Valkyrie::ID:0x007fe38353ac78 @id="692ccfd5-414a-42f9-a8d5-c1605e
 
 ```ruby
 metadata_adapter.persister.delete(resource: book)
+
+```
+
+### Deleting all Objects
+```ruby
+metadata_adapter.persister.wipe!
+
 ```
 
 ## Query
