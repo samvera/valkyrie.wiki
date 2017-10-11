@@ -78,4 +78,5 @@ metadata_adapter.query_service.find_inverse_references_by(resource: referenced_b
 
 ## Custom queries
 
-How do we do this?
+In order to add queries, you have to add them to all drivers in the Valkyrie gem. Here's an example where we added a model filter argument to the find_members query:
+https://github.com/samvera-labs/valkyrie/commit/c9eceb98a181287a1af2bdd947dbf15c01366a1c
