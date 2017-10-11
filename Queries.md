@@ -75,3 +75,7 @@ referenced_book.id))
 metadata_adapter.query_service.find_inverse_references_by(resource: referenced_book, property: :referenced_book_id) # => [book]
 
 ```
+
+## Custom queries
+
+How do we do this?
