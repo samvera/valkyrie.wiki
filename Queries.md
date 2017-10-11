@@ -1,5 +1,3 @@
-## Query
-
 Queries in Valkyrie are being added as they're needed for the logic of a digital
 repository, to better enable a wide array of inter-operable backend solutions.
 Currently, there are only seven that are supported by all adapters ([shared
