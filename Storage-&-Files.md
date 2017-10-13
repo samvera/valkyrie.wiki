@@ -95,3 +95,6 @@ file.checksum digests: [Digest::SHA1.new, Digest::MD5.new]
 file.valid? size: 123456, digests: { sha1: 'f1d2d2f924e986ac86fdf7b36c94bcdf32beec15', md5: 'd3b07384d113edec49eaa6238ad5ff00' }
 # => true
 ```
+
+### Caveat
+The default file mover is `FileUtils.mv`.  This means the source file will disappear.
