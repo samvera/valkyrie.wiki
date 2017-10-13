@@ -98,3 +98,16 @@ file.valid? size: 123456, digests: { sha1: 'f1d2d2f924e986ac86fdf7b36c94bcdf32be
 
 ### Caveat
 The default file mover is `FileUtils.mv`.  This means the source file will disappear.
+If you want to copy instead define the source as so:
+
+```ruby
+  Valkyrie::StorageAdapter.register(
+    Valkyrie::Storage::Disk.new(
+      base_path: Rails.root.join("tmp", "files"),
+      file_mover: FileUtils.method(:cp)
+    ),
+    :disk
+)
+```
+
+You may want to consider using `fixture_file_upload` in tests, as it creates a temporary copy to use.
