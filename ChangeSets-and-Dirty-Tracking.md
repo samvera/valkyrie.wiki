@@ -2,7 +2,7 @@ When making changes to a Valkyrie resource, use a ChangeSet and ChangeSetPersist
 
 ```
 change_set = MyChangeSet.new(resource)
-change_set.member_ids = [1] (or more likely change_set.validate(member_ids: [1]))
+change_set.member_ids = [1] # (or more likely change_set.validate(member_ids: [1]))
 change_set.changed? # => true
 change_set.changed # => {"member_ids" => true}
 change_set.changed["member_ids"] # => true
