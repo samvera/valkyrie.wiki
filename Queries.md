@@ -78,5 +78,51 @@ metadata_adapter.query_service.find_inverse_references_by(resource: referenced_b
 
 ## Custom queries
 
-In order to add queries, you have to add them to all drivers in the Valkyrie gem. Here's an example where we added a model filter argument to the find_members query:
-https://github.com/samvera-labs/valkyrie/commit/c9eceb98a181287a1af2bdd947dbf15c01366a1c
+In order to add custom queries to Valkyrie, the queries themselves must be Classes which follow a number of conventions.  Typically, a query is added into `app/queries` for an Application, such as `app/queries/find_by_my_query.rb`:
+
+```ruby
+class FindByMyQuery
+  def self.queries
+    [:find_by_my_query]
+  end
+
+  attr_reader :query_service
+  delegate :resource_factory, to: :query_service
+  delegate :orm_class, to: :resource_factory
+  def initialize(query_service:)
+    @query_service = query_service
+  end
+
+  def find_by_my_query(:my_property)
+    internal_array = "[\"#{my_property}\"]"
+    run_query(query, internal_array)
+  end
+
+  def query
+    <<-SQL
+      select * FROM orm_resources WHERE
+      metadata->'my_property' @> ?
+    SQL
+  end
+
+  def run_query(query, *args)
+    orm_class.find_by_sql(([query] + args)).lazy.map do |object|
+      resource_factory.to_resource(object: object)
+    end
+  end
+end
+```
+In this example, `FindByMyQuery` permits a query to be structured for PostgreSQL which queries for some arbitrary metadata property (`my_property`).  The value of this property is passed in the method identical to the Class name in the snake case `find_by_my_query`, and the SQL query itself merely searches for an equal value in the resource metadata.  Also note that this method name symbolized and exposed within an array returned from the Class method `self.queries`.  At this time, this structure is currently not enforced or validated.
+
+With regards to how this is loaded into the `query_service`, one must add or modify the following within `config/initializers/valkyrie.rb`:
+```ruby
+[FindByMyQuery].each do |query_handler|
+    Valkyrie.config.metadata_adapter.query_service.custom_queries.register_query_handler(query_handler)
+  end
+```
+
+Now, one can issue the query using the following invocation:
+```ruby
+query_service.custom_queries.find_by_my_query(my_property: "foo")
+```
+As with the standard queries outlined above, `resource_factory` will ensure that elements in the result set are cast into the appropriate Valkyrie `Resource` Class.
