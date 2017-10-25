@@ -54,6 +54,16 @@ book = metadata_adapter.persister.save(resource: book)
 book.id # => #<Valkyrie::ID:0x007fe38353ac78 @id="692ccfd5-414a-42f9-a8d5-c1605e7baef9">
 ```
 
+### Saving to two backends
+
+```ruby
+adapter1 = Valkyrie::MetadataAdapter.find(:postgres)
+adapter2 = Valkyrie::MetadataAdapter.find(:fedora)
+composite_persister = Valkyrie::Persistence::CompositePersister.new(adapter1.persister, adapter2.persister)
+book = Book.new
+composite_persister.save(resource: book)
+```
+
 ### Deleting an Object
 
 ```ruby
