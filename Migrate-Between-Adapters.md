@@ -1,3 +1,5 @@
+An example of migrating between two Valkyrie adapters is given below:
+
 ```ruby
 fedora = Valkyrie::MetadataAdapter.find(:fedora)
 postgres = Valkyrie::MetadataAdapter.find(:postgres)
