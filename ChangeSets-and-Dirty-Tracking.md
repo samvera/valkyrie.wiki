@@ -1,6 +1,6 @@
-When making changes to a Valkyrie resource, use a ChangeSet and ChangeSetPersister. Validate the properties through the changeset, sync the changeset to the model, then save the changes through the ChangeSetPersister
+When making changes to a Valkyrie resource, use a ChangeSet and ChangeSetPersister. Validate the properties through the changeset, sync the changeset to the model, then save the changes through the ChangeSetPersister.  Please note that models, by default, *can be* persisted with invalid data using ChangeSetPersisters.  Should it be the case that a client must absolutely must avoid persisting model properties with invalid data, the property definitions themselves [can be strictly typed](http://dry-rb.org/gems/dry-struct/).
 
-For more info on change tracking, see [Reform's dirty tracking documentation](http://trailblazer.to/gems/reform/api.html#dirty-tracker).
+For more general info on change tracking, see [Reform's dirty tracking documentation](http://trailblazer.to/gems/reform/api.html#dirty-tracker).
 
 # Examples
 
