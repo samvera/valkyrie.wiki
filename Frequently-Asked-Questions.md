@@ -1,5 +1,3 @@
-# Valkyrie Frequently Asked Questions
-
 ## What is Valkyrie?
 Valkyrie is a gem which uses the Data Mapper pattern (https://en.wikipedia.org/wiki/Data_mapper_pattern) to abstract out interaction with metadata and file storage backends, restricted to the use cases of a digital repository. The goal is to enable institutions to share front-end or middleware code, but still make a choice that matches their institution’s needs around where to store their metadata and files on the backend.
 
