@@ -5,7 +5,7 @@
 
 # Tutorials
 
-* [Persistence & Queries](Persistence-&-Queries)
+* [Persistence](Persistence)
 * [Queries](Queries)
 * [Storage & Files](Storage-&-Files)
 * [[Custom Indexing]]
