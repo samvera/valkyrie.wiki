@@ -11,3 +11,4 @@
 * [[Custom Indexing]]
 * [[ChangeSets and Dirty Tracking]]
 * [[Migrate Between Adapters]]
+* Using [[Shared Specs]] to correctly implement a Valkyrie interface in your own codebase
