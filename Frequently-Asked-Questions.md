@@ -30,10 +30,6 @@ Valkyrie currently supports storage of metadata in Fedora, Postgres, Solr, and i
 
 No, Valkyrie is a middleware layer (like ActiveFedora) for metadata and file access/storage. Neither have UI components, but applications such as Hyrax can use them and front-end features can be provided there.
 
-## Why is there front-end code and features in the Valkyrie repository?
-
-The Valkyrie repository was built by the Data Mapper Working Group to test whether or not the data mapper pattern could be effectively used to solve a repository’s use cases. To facilitate this, an example application was spun up (what you see at https://github.com/samvera-labs/valkyrie) which has MVP use cases for a “repository.” The gem itself is in a sub-directory (https://github.com/samvera-labs/valkyrie/tree/master/valkyrie), has no UI code, and is what other applications would use.
-
 ## Does Valkyrie publish IIIF manifests?
 No, IIIF manifests are a front-end concern and Valkyrie doesn’t provide any features related to it. However, applications have used the Valkyrie models and the iiif_manifest gem to generate IIIF manifests.
 
