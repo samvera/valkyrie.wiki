@@ -102,12 +102,6 @@ Valkyrie has a Valkyrie::CompositePersister for making two persisters from two d
 
 Tutorial: https://github.com/samvera-labs/valkyrie/wiki/Persistence-&-Queries#saving-to-two-backends 
 
-## I’m seeing new patterns in the Valkyrie MVP - what’s with those?
-
-Part of the charge of the Data Mapper Working group was to “Reduce the dependence of Samvera's front-end on inter-community gems, preferring solutions with a larger adoption.” To do so, a number of new patterns were introduced to ensure compatibility and interoperability of these components.
-
-These patterns are largely an exercise of the group, and not necessary to be copied over into every project which uses Valkyrie. They are just an example of how Valkyrie might be used in your Rails application.
-
 ## How do I choose which Valkyrie adapter to use?
 
 Any of the adapters will work, and some may be better than others depending on your use cases. The only general guidance and support we can offer come in the form of benchmarks for each of the adapters: https://github.com/samvera-labs/valkyrie/wiki/Benchmarks
