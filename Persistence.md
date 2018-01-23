@@ -1,7 +1,6 @@
 # Model Requirements
 
-Requirements for a model can be seen in
-[https://github.com/samvera-labs/valkyrie/blob/master/valkyrie/lib/valkyrie/specs/shared_specs/resource.rb](https://github.com/samvera-labs/valkyrie/blob/master/valkyrie/lib/valkyrie/specs/shared_specs/resource.rb).
+Requirements for a model can be seen in https://github.com/samvera-labs/valkyrie/blob/master/lib/valkyrie/specs/shared_specs/resource.rb.
 
 A typical model declaration looks like this:
 
