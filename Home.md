@@ -3,6 +3,7 @@
 * How Valkyrie fits into your [Architecture](Architecture)
 * [[Frequently Asked Questions]]
 * [[Supported Backends]]
+* [[Supported Data Types]]
 
 # Tutorials
 
