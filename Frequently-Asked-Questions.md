@@ -67,9 +67,6 @@ At this time, no. Current work has gone towards supporting features that current
 ## Does Valkyrie support PCDM?
 Valkyrie has no opinion on the schema you use. However, there is support for arbitrarily deep ordered members, which can be persisted as PCDM by an adapter.
 
-## How do I migrate to Valkyrie?
-The goal of the Data Mapper Working Group is to provide an answer to this question. Look for a report at Samvera Connect 2017.
-
 ## How do I migrate between Valkyrie adapters?
 https://github.com/samvera-labs/valkyrie/wiki/Migrate-Between-Adapters 
 
