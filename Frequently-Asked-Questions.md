@@ -24,7 +24,7 @@ Tutorials can be found here: https://github.com/samvera-labs/valkyrie/wiki
 
 ## What backends are supported?
 
-https://github.com/samvera-labs/valkyrie/wiki/Supported-Backends
+[https://github.com/samvera-labs/valkyrie/wiki/Supported-Backends](https://github.com/samvera-labs/valkyrie/wiki/Supported-Backends)
 
 ## Does Valkyrie have a front-end? Will it replace Hyrax?
 
