@@ -58,14 +58,8 @@ Yes! The Hyrax 3.0.0 release, tentatively slated for May 2018, will use Valkyrie
 Valkyrie Resources have no opinion about RDF predicates and the schema or structure you choose to use. Valkyrie Adapters may allow for a configurable schema which will be applied when it’s saved.
 
 ## What kind of data can I store in Valkyrie?
-* RDF::URI
-* Strings
-* Integer
-* DateTime
-* RDF::Literal
-* Valkyrie::ID (Internal identifier)
-* Nested objects
-* Binaries in StorageAdapters
+
+[[Supported Data Types]]
 
 ## Can properties be defined as ordered?
 At this time, no. Current work has gone towards supporting features that currently exist in ActiveFedora. Some adapters have ordered properties, but just as a by-product of where the data is stored.
