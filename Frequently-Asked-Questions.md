@@ -24,7 +24,7 @@ Tutorials can be found here: https://github.com/samvera-labs/valkyrie/wiki
 
 ## What backends are supported?
 
-Valkyrie currently supports storage of metadata in Fedora, Postgres, Solr, and in-memory. It can store files on disk, in Fedora, or in memory. While other adapters aren’t currently planned, Valkyrie provides a number of shared specs (https://github.com/samvera-labs/valkyrie/blob/master/valkyrie/lib/valkyrie/specs/shared_specs.rb) to facilitate easy development of compatible adapters.
+https://github.com/samvera-labs/valkyrie/wiki/Supported-Backends
 
 ## Does Valkyrie have a front-end? Will it replace Hyrax?
 
