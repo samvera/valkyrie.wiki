@@ -128,5 +128,6 @@ This is early days, and one never knows how long a library will last, but:
 * A set of adapters we expect to be used most often have been embedded in the gem, so that those adapters must work in order for the gem to be released. This way we can ensure the most commonly used adapters remain maintained.
 
 ## Who’s using Valkyrie?
-* Princeton: https://github.com/pulibrary/figgy/ 
+* Princeton University Library: https://github.com/pulibrary/figgy/ 
+* Penn State University Libraries: https://github.com/psu-libraries/cho
 * Hyrax (Soon)
