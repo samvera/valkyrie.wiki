@@ -4,6 +4,7 @@
 * [[Frequently Asked Questions]]
 * [[Supported Backends]]
 * [[Supported Data Types]]
+* [[Libraries used by Valkyrie]]
 
 # Tutorials
 
