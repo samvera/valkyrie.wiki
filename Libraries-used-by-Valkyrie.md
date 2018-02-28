@@ -13,7 +13,7 @@ These are utility libraries from the [dry-rb community](http://dry-rb.org/). The
 [Dry::Struct](http://dry-rb.org/gems/dry-struct/) provides the ability to associate types to attributes; it is the superclass for Valkyrie::Resource and Valkyrie::StorageAdapter::File.
 
 ## Reform
-[Reform](http://trailblazer.to/gems/reform/) underlies Valyrie's change sets, providing storage-agnostic validations and change tracking.
+[Reform](http://trailblazer.to/gems/reform/) underlies Valkyrie's change sets, providing storage-agnostic validations and change tracking.
 
 ## RDF
 [Ruby-rdf](https://github.com/ruby-rdf/rdf) allows Valkyrie to read / write data from / to semantic web backends (e.g. fedora).
