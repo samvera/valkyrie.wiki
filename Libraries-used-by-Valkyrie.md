@@ -1,7 +1,7 @@
 # DRAFT; awaiting code review
 
 ## Draper
-[Draper](https://github.com/drapergem/draper) is a decorator library; draper decorators wrap models in a class to add presentation logic in an encapsulated way.
+[Draper](https://github.com/drapergem/draper) is a decorator library. Draper decorators wrap models in a class to add presentation logic in an encapsulated way.
 
 Valkyrie resources [include](https://github.com/samvera-labs/valkyrie/blob/699fc98ef12dc5ecbea4a67b2fa299a5eb11e38f/lib/valkyrie/resource.rb#L18) [Draper::Decoratable](https://github.com/drapergem/draper#making-models-decoratable), which gives them a `decorate` method.
 
