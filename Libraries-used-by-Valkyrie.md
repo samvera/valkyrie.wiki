@@ -1,5 +1,3 @@
-# DRAFT; awaiting code review
-
 ## Draper
 [Draper](https://github.com/drapergem/draper) is a decorator library. Draper decorators wrap models in a class to add presentation logic in an encapsulated way.
 
