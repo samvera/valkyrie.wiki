@@ -9,6 +9,7 @@
 # Tutorials
 
 * [Persistence](Persistence)
+* [Using Types](Using Types)
 * [Queries](Queries)
 * [Storage & Files](Storage-&-Files)
 * [[Custom Indexing]]
