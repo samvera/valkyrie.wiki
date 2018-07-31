@@ -35,6 +35,28 @@ output = persister.save(resource: book) # This saves in your backend as ["Harry 
 output.creator # => "Harry Potter"
 ```
 
+### Warnings
+
+If you set a value to be multiple, insert data into it, and then change it to singular, when it loads out of the database your "singular" field will still be an array. There are a couple options to prevent this:
+
+1. Migrate your data - if you convert all your newly singular fields to only have one value, then it will return just the single value the way you expect.
+   ```ruby
+   query_service.find_all.each do |resource|
+     resource.creator = Array(resource.creator).first
+     persister.save(resource: resource)
+   end
+   ```
+
+2. Use `Strict` singular types. When a multiple value gets populated into it, it'll throw an error. You'll have to migrate your data eventually, but you won't have to worry about the rest of your infrastructure doing inadvertent things with data it doesn't expect.
+
+   ```ruby
+   class Book < Valkyrie::Resource
+      attribute :creator, Valkyrie::Types::Strict::String
+   end
+   Book.new(creator: ["Harry", "Potter"])
+   # => Dry::Struct::Error: [Book.new] ["Harry", "Potter"] (Array) has invalid type for :creator violates constraints (type?(String, ["Harry", "Potter"]) failed)
+   ```
+
 ## Set & Array
 
 `Valkyrie::Types::Set` and `Valkyrie::Types::Array` are provided as options for multi-valued fields. `Set` will de-duplicate and doesn't provide order, and `Array` will just store whatever you give it. Both will cast singular values to an array. You can define what kind of members are in an `Array` or `Set` via the `of` operator.
