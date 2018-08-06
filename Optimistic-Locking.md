@@ -43,3 +43,4 @@ Currently, the following adapters support optimistic locking:
 * PostgreSQL
 * Solr
 * Fedora
+* Memory (single thread only)
