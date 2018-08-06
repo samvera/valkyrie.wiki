@@ -14,6 +14,7 @@
 * [Storage & Files](Storage-&-Files)
 * [[Custom Indexing]]
 * [[ChangeSets and Dirty Tracking]]
+* [[Optimistic Locking]]
 * [[Migrate Between Adapters]]
 * Using [[Shared Specs]] to correctly implement a Valkyrie interface in your own codebase
 * [[Set up Valkyrie database in a Rails Application]]
