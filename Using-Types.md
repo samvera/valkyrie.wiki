@@ -59,7 +59,7 @@ If you set a value to be multiple, insert data into it, and then change it to si
 
 ## Set & Array
 
-`Valkyrie::Types::Set` and `Valkyrie::Types::Array` are provided as options for multi-valued fields. `Set` will de-duplicate and doesn't provide order, and `Array` will just store whatever you give it. Both will cast singular values to an array. You can define what kind of members are in an `Array` or `Set` via the `of` operator.
+`Valkyrie::Types::Set` and `Valkyrie::Types::Array` are provided as options for multi-valued fields. `Set` will de-duplicate values, and `Array` allows duplicate values. Both will cast singular values to an array. You can define what kind of members are in an `Array` or `Set` via the `of` operator.
 
 The default type for an `attribute` declaration is `Valkyrie::Types::Set.optional`
 
@@ -75,4 +75,12 @@ book = Book.new(creators: "one", array_creators: ["one", "one"])
 book.creators # => ["one"]
 book.nil_creators # => nil
 book.array_creators # => ["one", "one"]
+```
+
+### Ordering Values
+
+Attributes are unordered by default. Adding `ordered: true` to an attribute definition will preserve the order of multiple values.
+
+```
+attribute :authors, Valkyrie::Types::Set.meta(ordered: true)
 ```
