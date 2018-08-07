@@ -79,6 +79,8 @@ book.array_creators # => ["one", "one"]
 
 ### Ordering Values
 
+_Since: 1.2.0_
+
 Attributes are unordered by default. Adding `ordered: true` to an attribute definition will preserve the order of multiple values.
 
 ```
