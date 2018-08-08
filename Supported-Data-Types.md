@@ -1,6 +1,7 @@
 * RDF::URI
-* Strings
+* String
 * Integer
+* Float
 * DateTime
 * RDF::Literal
 * Valkyrie::ID (Internal identifier)
