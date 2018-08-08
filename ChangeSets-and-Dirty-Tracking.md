@@ -4,8 +4,21 @@ For more general info on change tracking, see [Reform's dirty tracking documenta
 
 # Examples
 
+Resource & MyChangeSet Declaration
+```
+    class Resource < Valkyrie::Resource
+      attribute : page_number, Valkyrie::Types::Set
+    end
+    class MyChangeSet < Valkyrie::ChangeSet
+      self.fields = [:page_number]
+      validates :page_number, presence: true
+    end
+
+```
+
 Entirely changing a property
 ```
+resource = Resource.new
 change_set = MyChangeSet.new(resource)
 change_set.validate(page_number: 12)
 
