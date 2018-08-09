@@ -37,6 +37,8 @@ twice_updated_resource = change_set_persister.save(change_set: second_change_set
 
 where, if at any point an external process introduces conflicting updates, an error referencing the ID of the resource will be raised: `Valkyrie::Persistence::StaleObjectError: 3a38c370-56fb-44ee-96ef-b241660b5d8f`.
 
+### Including a lock in a form
+
 ### Supported Metadata Persistence Adapters
 Currently, the following adapters support optimistic locking:
 
