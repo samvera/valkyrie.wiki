@@ -20,13 +20,16 @@ In general updates to Valkyrie resources are performed using [ChangeSets](https:
 
 ```
 property :optimistic_lock_token, multiple: true, required: true,
-  type: Types::Strict::Array.of(Valkyrie::Types::OptimisticLockToken)
+  type: Valkyrie::Types::Set.of(Valkyrie::Types::OptimisticLockToken)
 ```
 
 ### Including a lock in a form
-To enforce locking when users are editing a resource, the form must be submitted with the lock the resource had when it was retrieved. Add the lock into your form as a hidden field. For example, if you use simple_form:
+To enforce locking when users are editing a resource, the form must be submitted with the lock the resource had when it was retrieved. Add the lock into your form as a hidden field. For example, with plain rails:
 
 ```<%= form.hidden_field :optimistic_lock_token, multiple: true, value: form.resource.optimistic_lock_token %>```
+
+if you use simple_form:
+```<%= f.input :optimistic_lock_token, as: :hidden, input_html: { value: f.object.optimistic_lock_token, multiple: f.object.multiple?(key) } %>```
 
 Valkyrie's use of Dry::Types will take care of casting the lock token objects to/from strings when it is sent to the form and retrieved from the form params.
 
