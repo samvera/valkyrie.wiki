@@ -1,4 +1,4 @@
-ChangeSets are a way to group together properties that should be applied to an underlying resource. They are often used for powering HTML forms, validating input, and storing virtual attributes for special synchronization with a resource.
+ChangeSets are a way to group together properties that should be applied to an underlying resource. They are often used for powering HTML forms, tracking when properties have changed (aka "dirty tracking"), validating input, and storing virtual attributes for special synchronization with a resource.
 
 To use a ChangeSet, validate the properties with the ChangeSet, sync the ChangeSet to the model, and then save the changes through a ChangeSetPersister.  Please note that models, by default, *can be* persisted with invalid data using ChangeSetPersisters, so it is us to an application to validate and not save invalid data.  Using [strictly typing](http://dry-rb.org/gems/dry-struct/) on the property definitions themselves can also help avoid invalid data being saved.
 
