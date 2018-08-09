@@ -29,6 +29,7 @@ To enforce locking when users are editing a resource, the form must be submitted
 ```<%= form.hidden_field :optimistic_lock_token, multiple: true, value: form.resource.optimistic_lock_token %>```
 
 if you use simple_form:
+
 ```<%= f.input :optimistic_lock_token, as: :hidden, input_html: { value: f.object.optimistic_lock_token, multiple: f.object.multiple?(key) } %>```
 
 Valkyrie's use of Dry::Types will take care of casting the lock token objects to/from strings when it is sent to the form and retrieved from the form params.
