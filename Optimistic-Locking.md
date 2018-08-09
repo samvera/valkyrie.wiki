@@ -20,7 +20,7 @@ In general updates to Valkyrie resources are performed using [ChangeSets](https:
 
 ```
 property :optimistic_lock_token, multiple: true, required: true,
-  type: Valkyrie::Types::Array.of(Valkyrie::Types::OptimisticLockToken)
+  type: Types::Strict::Array.of(Valkyrie::Types::OptimisticLockToken)
 ```
 
 ### Including a lock in a form
