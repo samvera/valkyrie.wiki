@@ -20,4 +20,4 @@
 * Using [[Shared Specs]] to correctly implement a Valkyrie interface in your own codebase
 
 # Advanced Topics
-* Combining Persistence & Indexing
+* [Combining Persistence & Indexing](https://github.com/samvera-labs/valkyrie/wiki/Combining-Persistence-&-Indexing)
