@@ -8,6 +8,7 @@
 
 # Tutorials
 
+* [[Set up Valkyrie database in a Rails Application]]
 * [Persistence](Persistence)
 * [[Using Types]]
 * [Queries](Queries)
@@ -17,4 +18,6 @@
 * [[Optimistic Locking]]
 * [[Migrate Between Adapters]]
 * Using [[Shared Specs]] to correctly implement a Valkyrie interface in your own codebase
-* [[Set up Valkyrie database in a Rails Application]]
+
+# Advanced Topics
+* Combining Persistence & Indexing
