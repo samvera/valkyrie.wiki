@@ -23,6 +23,7 @@ There are a variety of metadata adapters available, and the most common way of
 using them is to instantiate them and register them with `Valkyrie::MetadataAdapter` via a short-name, for access later.
 
 ```ruby
+# in config/initializers/valkyrie.rb
 Valkyrie::MetadataAdapter.register(
   Valkyrie::Persistence::Memory::MetadataAdapter.new,
   :memory
