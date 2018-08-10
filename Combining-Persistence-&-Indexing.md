@@ -5,8 +5,8 @@ A common use case is to save an object to a canonical datastore, while at the sa
 Valkyrie::MetadataAdapter.register(
   Valkyrie::AdapterContainer.new(
     persister: Valkyrie::Persistence::CompositePersister.new(
-      Valkyrie.config.metadata_adapter,
-      Valkyrie::MetadataAdapter.find(:index_solr)
+      Valkyrie.config.metadata_adapter.persister,
+      Valkyrie::MetadataAdapter.find(:index_solr).persister
     ),
     query_service: Valkyrie.config.metadata_adapter.query_service
   ),
