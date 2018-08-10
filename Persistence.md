@@ -63,6 +63,7 @@ composite_persister = Valkyrie::Persistence::CompositePersister.new(adapter1.per
 book = Book.new
 composite_persister.save(resource: book)
 ```
+For more on saving to two backends, see https://github.com/samvera-labs/valkyrie/wiki/Combining-Persistence-&-Indexing
 
 ### Deleting an Object
 
