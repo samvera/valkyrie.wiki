@@ -3,10 +3,15 @@ A common use case is to save an object to a canonical datastore, while at the sa
 ```ruby
 # in config/initializers/valkyrie.rb
 Valkyrie::MetadataAdapter.register(
-  Valkyrie::Persistence::CompositePersister.new(
-    Valkyrie.config.metadata_adapter,
-    Valkyrie::MetadataAdapter.find(:index_solr)),
-  :my_composite_persister)
+  Valkyrie::AdapterContainer.new(
+    persister: Valkyrie::Persistence::CompositePersister.new(
+      Valkyrie.config.metadata_adapter,
+      Valkyrie::MetadataAdapter.find(:index_solr)
+    ),
+    query_service: Valkyrie.config.metadata_adapter.query_service
+  ),
+  :my_composite_persister
+)
 ```
 
 When you `save` or `save all` to the composite persister, your resource/s will be saved to both back-ends concurrently.
