@@ -51,7 +51,7 @@ It may not be worth the time investment to do the upgrade, assuming you’re not
 
 ## Is Hyrax going to use Valkyrie?
 
-Yes! The Hyrax 3.0.0 release, tentatively slated for May 2018, will use Valkyrie as fundamental infrastructure, allowing all Hyrax implementations to reap the benefits of Valkyrie. The work to base Hyrax on Valkyrie will begin on October 9th, and four weeks of work are currently scheduled. More details will be shared on tech calls and community lists as the week progresses, and also will be a common point of discussion at Connect 2017.
+Yes! The Hyrax platform has explored several approaches to supporting Valkyrie as its persistence layer. Progress on Valkyrie support as a feature of the platform and adoption plans will be a topic of discussion at [Samvera Connect 2018](https://wiki.duraspace.org/display/samvera/Samvera+Connect+2018).
 
 ## Will Valkyrie support my metadata schema? (RDF?)
 
