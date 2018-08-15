@@ -62,7 +62,7 @@ Valkyrie Resources have no opinion about RDF predicates and the schema or struct
 [[Supported Data Types]]
 
 ## Can properties be defined as ordered?
-At this time, no. Current work has gone towards supporting features that currently exist in ActiveFedora. Some adapters have ordered properties, but just as a by-product of where the data is stored.
+Yes, as of version 1.2! Documentation can be found here: [https://github.com/samvera-labs/valkyrie/wiki/Using-Types#ordering-values](https://github.com/samvera-labs/valkyrie/wiki/Using-Types#ordering-values)
 
 ## Does Valkyrie support PCDM?
 Valkyrie has no opinion on the schema you use. However, there is support for arbitrarily deep ordered members, which can be persisted as PCDM by an adapter.
