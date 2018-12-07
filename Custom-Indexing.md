@@ -17,7 +17,7 @@ In your `config/initializer/valkyrie.rb` set a custom `resource_indexer` like th
   )
 ```
 
-Than your `HumanReadableTypeIndexer` must provide a `#to_solr` method:
+Then your `HumanReadableTypeIndexer` must provide a `#to_solr` method:
 
 ```ruby
 # frozen_string_literal: true
