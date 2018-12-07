@@ -9,7 +9,7 @@ bin/rails valkyrie_engine:install:migrations && bin/rails db:migrate
 If you're trying the above with an engine in the `dummy` app and it can't find the rake task, ensure your library has the following:
 
 ```ruby
-require 'valkyrie'`
+require 'valkyrie'
 ```
 
 in its main file (usually `lib/gemname.rb`)
