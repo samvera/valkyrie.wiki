@@ -7,7 +7,7 @@ For more general info on change tracking, see [Reform's dirty tracking documenta
 # Examples
 
 Resource & MyChangeSet Declaration
-```
+```ruby
     class Resource < Valkyrie::Resource
       attribute : page_number, Valkyrie::Types::Set
     end
@@ -19,7 +19,7 @@ Resource & MyChangeSet Declaration
 ```
 
 Entirely changing a property
-```
+```ruby
 resource = Resource.new
 change_set = MyChangeSet.new(resource)
 change_set.validate(page_number: 12)
@@ -41,7 +41,7 @@ updated_resource = change_set_persister.save(change_set: change_set)
 ```
 
 Incrementally changing a property
-```
+```ruby
 change_set = MyChangeSet.new(resource)
 change_set.member_ids << '1'
 # optional, if you know the field doesn't need to be validated
