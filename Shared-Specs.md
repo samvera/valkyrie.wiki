@@ -22,14 +22,14 @@ require 'valkyrie/specs/shared_specs'
 and then you can use the `it_behaves_like` command to invoke the shared examples:
 
 ```
-it_behaves_like "a Valkyrie::Model"
+it_behaves_like "a Valkyrie::Resource"
 ```
 
 Example groups typically require that the calling test define a variable, e.g., the 'a Valkyrie::Model' group
-requires defining the `model_klass` variable:
+requires defining the `resource_klass` variable:
 
 ```
-let(:model_klass) { described_class }
+let(:resource_klass) { described_class }
 ```
 
 The share examples will raise an error if the variables they need aren't defined.
