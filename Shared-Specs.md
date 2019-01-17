@@ -8,7 +8,7 @@ The available example groups are:
 * 'a Valkyrie::DerivativeService'
 * 'a Valkyrie::FileCharacterizationService'
 * 'a Valkyrie::MetadataAdapter'
-* 'a Valkyrie::Model'
+* 'a Valkyrie::Resource'
 * 'a Valkyrie::Persister'
 * 'a Valkyrie query provider'
 * 'a Valkyrie::StorageAdapter'
