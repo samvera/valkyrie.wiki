@@ -91,7 +91,7 @@ Yes.
 
 Valkyrie has a Valkyrie::CompositePersister for making two persisters from two different adapters look like one, but persist to both.
 
-Tutorial: https://github.com/samvera-labs/valkyrie/wiki/Persistence-&-Queries#saving-to-two-backends 
+Tutorial: https://github.com/samvera-labs/valkyrie/wiki/Persistence#saving-to-two-backends 
 
 ## How do I choose which Valkyrie adapter to use?
 
