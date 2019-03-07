@@ -24,3 +24,5 @@
 * [Valkyrie::ActiveRecord](https://github.com/durham-university/valkyrie-activerecord)
 
 ## Storage Adapters
+
+* [Shrine](https://github.com/samvera-labs/valkyrie-shrine)
