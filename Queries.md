@@ -49,7 +49,7 @@ Use Case: Retrieve a set of records for batch updating
          @id="af32397f-33cc-4bb1-ac9b-7d1419e50234">
          internal_resource="ScannedResource"
          created_at="2019-10-22T21:31:16.679Z" 
-         title=["Culturally Significant Resource"
+         title=["Culturally Significant Resource"]>
        ]
 ```
 
