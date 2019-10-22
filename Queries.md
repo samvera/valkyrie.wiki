@@ -53,6 +53,19 @@ Use Case: Retrieve a set of records for batch updating
        ]
 ```
 
+### Find by Alternate ID
+
+Use Case: Finding an object for an item record page, based on a ARK, DOI, or other kind of ID that isn't the Valkyrie ID.
+
+```ruby
+metadata_adapter.query_service.find_by_alternate_identifier(alternate_identifier: "abc123"))
+  # => #<Book:0x007fe383479988
+         @id=#<Valkyrie::ID:0x007fe38353ac78 @id="692ccfd5-414a-42f9-a8d5-c1605e7baef9">,
+         @alternate_identifier=["abc123"],
+         @title=[],
+         @member_ids=[]>
+```
+
 ### Find all Members
 
 Use Case: List all members on a record page.
