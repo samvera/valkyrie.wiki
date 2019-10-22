@@ -32,6 +32,27 @@ metadata_adapter.query_service.find_by(id: Valkyrie::ID.new("692ccfd5-414a-42f9-
          @member_ids=[]>
 ```
 
+### Find many by IDs
+
+Use Case: Retrieve a set of records for batch updating
+
+```ruby
+[1] pry(main)> id_list = ["d0e66e56-83f0-48f4-9b44-6c921b65215a", "af32397f-33cc-4bb1-ac9b-7d1419e50234"]
+[4] pry(main)> metadata_adapter.query_service.find_many_by_ids(ids: id_list)
+  #=> [
+       #<ScannedResource
+         id=#<Valkyrie::ID:0x00007fc559785890 @id="d0e66e56-83f0-48f4-9b44-6c921b65215a">
+         created_at="2019-10-22T21:31:17.194Z"
+         updated_at="2019-10-22T21:31:17.194Z"
+         title=["Curious Resource"]>,
+       #<ScannedResource id=#<Valkyrie::ID:0x00007fc55976f040
+         @id="af32397f-33cc-4bb1-ac9b-7d1419e50234">
+         internal_resource="ScannedResource"
+         created_at="2019-10-22T21:31:16.679Z" 
+         title=["Culturally Significant Resource"
+       ]
+```
+
 ### Find all Members
 
 Use Case: List all members on a record page.
