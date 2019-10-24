@@ -5,6 +5,7 @@
 * [[Supported Backends]]
 * [[Supported Data Types]]
 * [[Libraries used by Valkyrie]]
+* [[Valkyrie Implementations|Valkyrie-Apps]]
 
 # Tutorials
 
