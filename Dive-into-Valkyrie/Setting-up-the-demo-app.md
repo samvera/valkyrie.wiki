@@ -1,3 +1,5 @@
+[back to Introduction](Dive-into-Valkyrie)
+
 ## new rails app for postgres
 
 ```
@@ -30,4 +32,4 @@ If you plan to commit the demo to github, you may want to verify the following a
 
 ----
 
-[Previous](Introduction) | [Next](Setting-up-Postgres)
+[Previous](Dive-into-Valkyrie) | [Next](Setting-up-Postgres)
