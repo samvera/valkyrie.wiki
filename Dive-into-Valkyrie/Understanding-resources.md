@@ -1,0 +1,193 @@
+# Understanding resources
+
+Reference: Valkyrie Wiki ([example resource](https://github.com/samvera/valkyrie/wiki/Persistence#model-requirements) | [supported types](https://github.com/samvera/valkyrie/wiki/Supported-Data-Types) | [using type](https://github.com/samvera/valkyrie/wiki/Using-Types) | [dry-types](https://dry-rb.org/gems/dry-types/1.2/)
+
+Valkyrie resources take the place of ActiveRecord::Models.  A resource defines the attributes for a persistent object model.  Each attribute is assigned a type and can have modifiers (e.g. of, meta, etc.).  Set and Array are types for multi-valued attributes.  The remaining types are single value types.  See the references above for more information.
+
+## Add autoload for resources
+
+Edit `config/application.rb` and add line...
+
+```
+config.autoload_paths += Dir[Rails.root.join("app", "resources", "*")]
+```
+
+## Defining resources
+
+The following resources will be used throughout the tutorial.  The examples below are annotated with comments to describe some common attribute types and modifiers.
+
+```
+# frozen_string_literal: true
+class Book < Valkyrie::Resource
+  attribute :alternate_ids, Valkyrie::Types::Array     # Array - allows duplicate values
+              .of(Valkyrie::Types::ID)                 #   .of - expects values of type Valkyrie ID
+  attribute :title, Valkyrie::Types::Set               # Set - de-duplicate values
+              .of(Valkyrie::Types::String)             #   .of - expects values of type String
+              .meta(ordered: true)                     #   .meta(ordered) - maintains order
+  attribute :author, Valkyrie::Types::Set
+              .of(Valkyrie::Types::Strict::String)     # by using Strict, raises an error if any value is not a String
+              .meta(ordered: true)
+  attribute :series, Valkyrie::Types::Strict::String   # by using Strict, raises an error if value is not a String
+  attribute :member_ids, Valkyrie::Types::Array
+              .of(Valkyrie::Types::ID).optional
+  attribute :cover_art, Valkyrie::Types::Array
+              .of(CoverArt)                            #   .of - expects instances of CoverArt as the value
+end
+```
+
+NOTES:
+* `alternate_ids` and `member_ids` are special names that are part of the query service API.  More on these in [Retrieving resources].
+* Restricting `cover_art` to type `CoverArt` allows the cover art resources to be stored with a book resource instead of as a separate entity.  More on this in [Saving a resource].
+
+```
+# frozen_string_literal: true
+class Page < Valkyrie::Resource
+  attribute :alternate_ids, Valkyrie::Types::Array.of(Valkyrie::Types::ID)
+  attribute :page_num, Valkyrie::Types::String          # single value that is expected to be a String
+  attribute :structure, Valkyrie::Types::Strict::String
+  attribute :image_id, Valkyrie::Types::ID              # ID of stored file for image
+end
+```
+
+```
+# frozen_string_literal: true
+class CoverArt < Valkyrie::Resource
+  attribute :alternate_ids, Valkyrie::Types::Array.of(Valkyrie::Types::ID)
+  attribute :artists, Valkyrie::Types::Set.of(Valkyrie::Types::Strict::String)
+  attribute :image_id, Valkyrie::Types::ID
+end
+```
+
+### SPOTCHECK
+
+Run the following in `bundle exec rails console` to confirm resources are working as expected...
+
+#### Create a resource and test assigning expected and unexpected types
+
+Create a new book.
+```
+book = Book.new
+```
+
+Try assigning Integers to String typed attributes.
+```
+book.title = 1   # 1
+book.title       # [1] - continues to be an integer even thought title is defined as a String
+```
+
+Try assigning Integers to Strict::Sting typed attributes
+```
+# author and series use Strict typing, so they raise an exception if they aren't Strings
+book.author = 2  # Dry::Types::ConstraintError (2 violates constraints (type?(String, 2) failed))
+book.series = 3  # Dry::Types::ConstraintError (3 violates constraints (type?(String, 3) failed))
+```
+
+Now set values as expected to give us a good resource to work with.  We'll see more on enforcing types and other validations in [Understanding Change Sets] and [Testing change set validations].
+```
+# make all the values to be as expected
+book.alternate_ids = 'b1'           # "b1"
+book.alternate_ids                  # [#<Valkyrie::ID:... @id="b1">]
+book.title = "Sorcerer's Stone"     # "Sorcerer's Stone"
+book.title                          # ["Sorcerer's Stone"]
+book.title << "Philosopher's Stone" # ["Sorcerer's Stone", "Philosopher's Stone"]
+book.author = "J. K. Rowling"       # "J. K. Rowling"
+book.author                         # ["J. K. Rowling"]
+book.series = "Harry Potter"        # "Harry Potter"
+book.series                         # "Harry Potter"
+```
+
+#### Create resources and assign them as members of another resource
+
+Create a couple of pages with expected values.
+```
+page1 = Page.new
+page1.alternate_ids = 'p1'          # "p1"
+page1.page_num = 1                  # 1
+page1.structure = "title page"      # "title page"
+
+page2 = Page.new
+page2.alternate_ids = 'p2'
+page2.page_num = 2
+page2.structure = "copyright page"
+
+page3 = Page.new
+page3.alternate_ids = 'p3'
+page3.page_num = 3
+page3.structure = "introduction"
+```
+
+Next we will make the pages members of the book.  Normally, you would save the pages before making then a member of another resource.  As a side effect of saving, an id will be assigned to the pages.  Since we haven't talked about saving yet, I am going to assign an id.  For some persistence adapters, this will be fine.  They'll just use the assigned id.  But for others, like postgres, they have there own way of assigning ids and you shouldn't assign them ahead of a save.  
+
+As a general good practice, DON'T assign ids.
+
+You can assign `alternate_ids` if an attribute for `alternate_ids` is defined in the resource definition.  As an example, [Hyrax](https://github.com/samvera/hyrax) uses alternate ids to hold the GUIDs created separately by the Hyrax system and which are used as part of the URL for accessing items. 
+
+IDs are assigned here only to demonstrate how `member_ids` works.
+```
+page1.id = "page_1"          # "page_1"
+page1.id                     # #<Valkyrie::ID:... @id="page_1">
+page2.id = "page_2"
+page3.id = "page_3"
+```
+
+Assigning member_ids allow operators similar to those supported by Arrays.  
+```
+book.member_ids = page1.id   # #<Valkyrie::ID:... @id="page_1">
+book.member_ids << page2.id  # [#<Valkyrie::ID:... @id="page_1">, #<Valkyrie::ID:... @id="page_2">]
+```
+
+Assign the last page by setting it to the page resource instead of the page resource's id.  Notice that the page resource was coerced to its id.
+```
+book.member_ids << page3     # [#<Valkyrie::ID:... @id="page_1">, #<Valkyrie::ID:... @id="page_2">, #<Valkyrie::ID:... @id="page_3">]
+```
+
+#### Create a resource and include the full resource in another resource
+
+Create a cover art resource for the book.
+
+First, try creating with the wrong attribute name, in this case `artist` instead of `artists`.  Notice that the value of `artist` is **not** used in the resource, and the value of `artists` is an empty array.
+
+```
+cover_art = CoverArt.new(alternate_ids: 'ca1', artist: 'Mary GrandPré')
+# #<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="ca1">] artists=[] image_id=nil>
+```
+
+Now, create the cover art resource using the correct attribute name for `artists`.  Notice that a value is not supplied for `image_id`, so the value is `nil`.
+```
+cover_art = CoverArt.new(alternate_ids: 'ca1', artists: 'Mary GrandPré')
+# #<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="ca1">] artists=["Mary GrandPré"] image_id=nil>
+```
+
+Let's try and assign the cover art the same way we did member_ids.  Notice that it tries to coerce the cover art's id into an instance of CoverArt and raises an exception when it fails.
+```
+cover_art.id = 'cover_art1'
+book.cover_art = cover_art.id # Dry::Struct::Error ([CoverArt.new] can't convert Valkyrie::ID into Hash)
+```
+
+When correctly setting the cover art on the book resource, the entire object is copied into the book resource.
+```
+book.cover_art = cover_art
+book.cover_art
+# [#<CoverArt id='cover_art1' internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="ca1">] artists=["Mary GrandPré"] image_id=nil>]
+```
+
+One last thing to notice, updating the cover_art resource instance does not update cover_art in the book.
+```
+cover_art.artists += ["Kazu Kibuishi", "Brian Selznick"] # ["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"]
+book.cover_art
+# [#<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="cv1">] artists=["Mary GrandPré"] image_id=nil>]
+```
+
+To update cover_art in the book...
+```
+book.cover_art.first.artists += ["Kazu Kibuishi", "Brian Selznick"] # ["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"]
+book.cover_art
+# [#<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="cv1">] artists=["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"] image_id=nil>]
+```
+
+Advanced exercise: How to update a specific cover_art resource saved in the book's Array of cover_art resources?
+
+
+----
+
+[Previous](Configuring-app-to-use-Valkyrie-with-Postgres) | [Next](Saving-a-resource)
