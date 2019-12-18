@@ -1,5 +1,7 @@
 [back to Introduction](Dive-into-Valkyrie)
 
+----
+
 Reference: [Valkyrie Persistence Documentation](https://github.com/samvera/valkyrie/wiki/Persistence#persistence-1) | [postgres persister](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/persistence/postgres/persister.rb) | [shared specs/persister](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/specs/shared_specs/persister.rb) 
 
 **Terminology**

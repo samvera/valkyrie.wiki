@@ -1,5 +1,7 @@
 [back to Introduction](Dive-into-Valkyrie)
 
+----
+
 ## new rails app for postgres
 
 ```

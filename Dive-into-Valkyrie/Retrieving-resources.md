@@ -1,5 +1,7 @@
 [back to Introduction](Dive-into-Valkyrie)
 
+----
+
 Reference: [Valkyrie Query Documentation](https://github.com/samvera/valkyrie/wiki/Queries) | [Valkyrie Custom Query Documentation](https://github.com/samvera/valkyrie/wiki/Queries#custom-queries) | [postgres query_service](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/persistence/postgres/query_service.rb) | [shared specs](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/specs/shared_specs/queries.rb)
 
 **Terminology**
