@@ -1,4 +1,3 @@
-# Defining change set properties
 
 TBA
 

@@ -1,5 +1,3 @@
-# Setting up Postgres
-
 ## Installing Postgres
 
 Installation of postgres is outside the scope of this tutorial.  For mac, you might want to check out [Install Postgres with Homebrew](https://wiki.postgresql.org/wiki/Homebrew).

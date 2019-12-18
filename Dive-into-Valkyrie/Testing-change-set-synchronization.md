@@ -1,4 +1,3 @@
-# Testing change set synchronization
 
 TBA
 

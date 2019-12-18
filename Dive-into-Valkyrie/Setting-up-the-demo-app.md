@@ -1,5 +1,3 @@
-# Setting up the demo app
-
 ## new rails app for postgres
 
 ```

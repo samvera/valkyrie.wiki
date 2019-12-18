@@ -1,5 +1,3 @@
-# Configuring app to use Valkyrie with Postgres
-
 **Terminology**
 
 * **metadata adapter**

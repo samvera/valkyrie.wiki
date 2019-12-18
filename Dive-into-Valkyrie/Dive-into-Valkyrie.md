@@ -1,6 +1,7 @@
-# Dive into Valkyrie
 
-_Under Construction_
+### Introduction
+
+_Under Construction_ - Tutorial completed through Understand Resources.
 
 This is a demo that touches the major concepts of Valkyrie.  It builds a demo app using the postgres adapter.  It does not cover everything you will want to know when building a Valkyrie based app.  Refer to the [Valkyrie documentation](https://github.com/samvera/valkyrie/wiki) for more information.
 
