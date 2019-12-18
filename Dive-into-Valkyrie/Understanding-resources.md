@@ -1,6 +1,6 @@
 [back to Introduction](Dive-into-Valkyrie)
 
-Reference: Valkyrie Wiki ([example resource](https://github.com/samvera/valkyrie/wiki/Persistence#model-requirements) | [supported types](https://github.com/samvera/valkyrie/wiki/Supported-Data-Types) | [using type](https://github.com/samvera/valkyrie/wiki/Using-Types) | [dry-types](https://dry-rb.org/gems/dry-types/1.2/)
+Reference: [Valkyrie Documentation Example Resource](https://github.com/samvera/valkyrie/wiki/Persistence#model-requirements) | [supported types](https://github.com/samvera/valkyrie/wiki/Supported-Data-Types) | [using type](https://github.com/samvera/valkyrie/wiki/Using-Types) | [dry-types](https://dry-rb.org/gems/dry-types/1.2/) | 
 
 Valkyrie resources take the place of ActiveRecord::Models.  A resource defines the attributes for a persistent object model.  Each attribute is assigned a type and can have modifiers (e.g. of, meta, etc.).  Set and Array are types for multi-valued attributes.  The remaining types are single value types.  See the references above for more information.
 
