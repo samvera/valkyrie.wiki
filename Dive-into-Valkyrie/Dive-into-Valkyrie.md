@@ -13,7 +13,7 @@ This is a demo that touches the major concepts of Valkyrie.  It builds a demo ap
   * [[Saving a resource]]
   * [[Retrieving resources]]
 * [[Understanding change sets]]
-  * Defining change set properties
+  * [[Defining change set properties]]
   * [[Testing change set synchronization]]
   * [[Defining change set validations]]
   * [[Testing change set validations]]
