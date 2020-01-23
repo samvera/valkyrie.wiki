@@ -44,7 +44,7 @@ This alternative technique will install your gems as a set of dependencies isola
 
 ## Set up `.gitignore`
 
-If you plan to commit the demo to GitHub, you may want to verify the following are in skip committing gems bundled through `vendor/bundle` by adding a `.gitignore` file and adding the following lines:
+If you plan to commit the demo to GitHub, avoid committing gems installed to `vendor/bundle` by creating a `.gitignore` file at the root of the demo directory and adding the following lines:
 
 ```
 # Ignore vendor/cache and bundle
