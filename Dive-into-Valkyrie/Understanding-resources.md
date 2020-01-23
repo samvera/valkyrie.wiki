@@ -1,5 +1,11 @@
 [back to Introduction](Dive-into-Valkyrie)
 
+## Goals
+
+* Configure autoloading for resources for this app.
+* Define three custom resources (Book, Page, and CoverArt).
+* Test custom resources.
+
 ----
 
 Reference: [Valkyrie Documentation Example Resource](https://github.com/samvera/valkyrie/wiki/Persistence#model-requirements) | [supported types](https://github.com/samvera/valkyrie/wiki/Supported-Data-Types) | [using type](https://github.com/samvera/valkyrie/wiki/Using-Types) | [dry-types](https://dry-rb.org/gems/dry-types/1.2/) |

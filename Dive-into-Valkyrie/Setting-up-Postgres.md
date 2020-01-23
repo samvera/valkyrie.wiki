@@ -1,5 +1,12 @@
 [back to Introduction](Dive-into-Valkyrie)
 
+## Goals
+
+* Install Postgres locally.
+* Create the application's database, create the database user and assign permissions in Postgres.
+* Securely store database credentials locally for development (optional but recommended)
+* Connect the application to the database and perform database schema migrations.
+
 ----
 
 ## Installing Postgres
@@ -26,7 +33,7 @@ alter user _USER_NAME_ with SUPERUSER;
 
 NOTE: Substitute a user name and password for `_USER_NAME_` and `_PASSWORD_`, respectively.
 
-## Setup .env file (optional)
+## Setup .env file (optional but recommended)
 
 To avoid having user name and password in Github, it is recommended that you use the env library gem.
 
