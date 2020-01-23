@@ -62,11 +62,13 @@ DATABASE_PASSWORD=_PASSWORD_
 Edit `config/database.yml`, uncomment and set the following under development to use the env variables...
 
 ```
-database: valkyrie_pg_demo_development
-username: <%= ENV['DATABASE_USERNAME'] %>
-password: <%= ENV['DATABASE_PASSWORD'] %>
-host: localhost
-port: 5432
+development:
+  <<: *default
+  database: valkyrie_pg_demo_development
+  username: <%= ENV['DATABASE_USERNAME'] %>
+  password: <%= ENV['DATABASE_PASSWORD'] %>
+  host: localhost
+  port: 5432
 ```
 
 NOTE: There are various ways to setup a database to work with Rails.  You do not have to use the settings presented here, but they are sufficient for the tutorial.
