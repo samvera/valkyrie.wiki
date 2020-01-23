@@ -20,6 +20,7 @@ Reference: [Valkyrie Query Documentation](https://github.com/samvera/valkyrie/wi
     * provides methods for finding resources
     * code example of [postgres query_service](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/persistence/postgres/query_service.rb) for an example implementation of a query service
     * see [shared specs](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/specs/shared_specs/queries.rb) for tests demonstrating expected function of query service methods
+    * [Valkyrie Query Documentation](https://github.com/samvera/valkyrie/wiki/Queries) for the list of queries supported by all adapters
 * **custom query**
     * additional query methods written in your app following the [custom query pattern](#custom-queries) that are not part of the [standard set of queries](#List-of-all-standard-query-methods)
 
