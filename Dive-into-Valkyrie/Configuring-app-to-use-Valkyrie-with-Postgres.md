@@ -20,7 +20,7 @@ Valkyrie::MetadataAdapter.register(
 
 ## Set up quick access to persister and query service
 
-This is optional, but can be a useful shortcut.  If you do not create these, you would use `Valkyrie::MetadataAdapter.find(:postgres)` everywhere you want to use the persister or query service for postgres.
+Define `ValkyriePgDemo.pg_persister` and `ValkyriePgDemo.pg_query_service` to make references to the persister and query services more concise by saving the results of `Valkyrie::MetadataAdapter.find(:postgres)`.
 
 Create/Edit `config/initializers/valkyrie_pg_demo.rb` and add...
 
@@ -41,7 +41,7 @@ NOTE: These are prefixed with `pg_` to establish a pattern for adding methods fo
 
 **SPOTCHECK**
 
-Run the following in `bundle exec rails console` to test setup of Valkyrie metadata adapter and quick access methods...
+Run the following in a new rails console (`bundle exec rails console`) to test setup of Valkyrie metadata adapter and quick access methods.
 
 ```
 ValkyriePgDemo.pg_persister
