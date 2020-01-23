@@ -2,7 +2,12 @@
 
 ----
 
-Reference: [Valkyrie Persistence Documentation](https://github.com/samvera/valkyrie/wiki/Persistence#persistence-1) | [postgres persister](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/persistence/postgres/persister.rb) | [shared specs/persister](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/specs/shared_specs/persister.rb) 
+Reference: [Valkyrie Persistence Documentation](https://github.com/samvera/valkyrie/wiki/Persistence#persistence-1) | [postgres persister](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/persistence/postgres/persister.rb) | [shared specs/persister](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/specs/shared_specs/persister.rb)
+
+## Introduction to persistence
+One of the biggest conceptual differences between the Active Record and Data Mapper patterns is that while an Active Record object knows how to save itself, a Data Mapper object does not. Instead, a Data Mapper application can implement multiple **persisters**. Each persister accepts an object as an argument and saves it to persistent storage. The storage systems that are easily configured for Valkyrie so far include Postgres and Fedora.
+
+One of the advantages of this pattern is that it provides an abstraction layer between an object in memory and the way it is persisted, whether that is to a database, a triple store, or some other system.
 
 **Terminology**
 
@@ -23,7 +28,7 @@ saved_book = ValkyriePgDemo.pg_persister.save(resource: book)
 # resource passed to save is not updated
 book.alternate_ids        # [#<Valkyrie::ID:... @id="b1"]
 book.id                   # nil
-book.created_at           # nil 
+book.created_at           # nil
 book.persisted?           # false
 
 # save returns the updated resource
@@ -57,12 +62,12 @@ Saving `book` creates a single row in table `orm_resources` in the postgres data
 ```
 select * from orm_resources;
 
-                  id                  |                                                   metadata                                                                                                     |         created_at         |         updated_at         | internal_resource | lock_version 
+                  id                  |                                                   metadata                                                                                                     |         created_at         |         updated_at         | internal_resource | lock_version
 --------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------+----------------------------+-------------------+--------------
 c1a6dacf-a41f-4a04-ab71-af2ebf090e23 | {"title": ["Free Fall"], "author": ["Robert Crais"], "series": ["Elvis Cole/Joe Pike"], "cover_art": [], "new_record": [true], "alternate_ids": [{"id": "b1"}]} | 2019-12-18 17:06:30.192841 | 2019-12-18 17:06:30.192841 | Book              |
 ```
 
-NOTES: 
+NOTES:
 * In general, attributes without values are not saved in the `metadata` json.  In this case, `member_ids` was not included.  Arrays and Sets are an empty array if they do not have values.
 * IDs are examples only.  Record the actual id after saving using `saved_book.id` for use in [Retrieving resources].
 
@@ -96,7 +101,7 @@ In postgres command line...
 \c valkyrie_pg_demo_development
 select * from orm_resources;
 
-                  id                  |                                                   metadata                                                                                                                                                                       |         created_at         |         updated_at         | internal_resource | lock_version 
+                  id                  |                                                   metadata                                                                                                                                                                       |         created_at         |         updated_at         | internal_resource | lock_version
 --------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------+----------------------------+-------------------+--------------
  844c5e0e-8a27-48c6-b69b-750e623f5290 | {"page_num": ["1"], "structure": ["title page"], "new_record": [true], "alternate_ids": []}                                                                                                                                      | 2019-12-18 17:07:31.577452 | 2019-12-18 17:07:31.577452 | Page              |             
  c1a6dacf-a41f-4a04-ab71-af2ebf090e23 | {"title": ["Free Fall"], "author": ["Robert Crais"], "series": ["Elvis Cole/Joe Pike"], "cover_art": [], "member_ids": [{"id": "844c5e0e-8a27-48c6-b69b-750e623f5290"}], "new_record": [false], "alternate_ids": [{"id": "b1"}]} | 2019-12-18 17:06:30.192841 | 2019-12-18 17:08:04.411385 | Book              |
@@ -117,14 +122,13 @@ In postgres command line...
 \c valkyrie_pg_demo_development
 select * from orm_resources;
 
-                  id                  |                                                   metadata                                                                                                                                                                                                                                                                                                                                                     |         created_at         |         updated_at         | internal_resource | lock_version 
+                  id                  |                                                   metadata                                                                                                                                                                                                                                                                                                                                                     |         created_at         |         updated_at         | internal_resource | lock_version
 --------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------+----------------------------+-------------------+--------------
  844c5e0e-8a27-48c6-b69b-750e623f5290 | {"page_num": ["1"], "structure": ["title page"], "new_record": [true], "alternate_ids": []}                                                                                                                                                                                                                                                                                                                    | 2019-12-18 17:07:31.577452 | 2019-12-18 17:07:31.577452 | Page              |             
- c1a6dacf-a41f-4a04-ab71-af2ebf090e23 | {"title": ["Free Fall"], "author": ["Robert Crais"], "series": ["Elvis Cole/Joe Pike"], "cover_art": [{"id": null, "artists": ["Mary GrandPré"], "image_id": null, "created_at": null, "new_record": true, "updated_at": null, "alternate_ids": [], "internal_resource": "CoverArt"}], "member_ids": [{"id": "844c5e0e-8a27-48c6-b69b-750e623f5290"}], "new_record": [false], "alternate_ids": [{"id": "b1"}]} | 2019-12-18 17:06:30.192841 | 2019-12-18 17:11:20.672987 | Book              | 
+ c1a6dacf-a41f-4a04-ab71-af2ebf090e23 | {"title": ["Free Fall"], "author": ["Robert Crais"], "series": ["Elvis Cole/Joe Pike"], "cover_art": [{"id": null, "artists": ["Mary GrandPré"], "image_id": null, "created_at": null, "new_record": true, "updated_at": null, "alternate_ids": [], "internal_resource": "CoverArt"}], "member_ids": [{"id": "844c5e0e-8a27-48c6-b69b-750e623f5290"}], "new_record": [false], "alternate_ids": [{"id": "b1"}]} | 2019-12-18 17:06:30.192841 | 2019-12-18 17:11:20.672987 | Book              |
 ```
 
 
 ----
 
 [Previous](Understanding-resources) | [Next](Retrieving-resources)
-  
