@@ -9,6 +9,7 @@
 
 # Tutorials
 
+* [[Dive into Valkyrie]]
 * [[Set up Valkyrie database in a Rails Application]]
 * [Persistence](Persistence)
 * [[Using Types]]
