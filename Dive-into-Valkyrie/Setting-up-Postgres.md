@@ -59,7 +59,7 @@ DATABASE_PASSWORD=_PASSWORD_
 
 ## Configure database connection information
 
-Edit `config/database.yml`, uncomment and set the following under development to use the env variables...
+Edit `config/database.yml`, update the development settings to use the the following env variables and configuration...
 
 ```
 development:
