@@ -25,6 +25,7 @@ Reference: [Valkyrie Persistence Documentation](https://github.com/samvera/valky
     * resources are passed to the persister
     * code example of a [postgres persister](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/persistence/postgres/persister.rb)
     * code example of [shared specs/persister](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/specs/shared_specs/persister.rb) tests demonstrating expected function of persister methods
+    * see [Valkyrie Query Documentation](https://github.com/samvera/valkyrie/wiki/Queries) for the list of queries supported by all adapters
 
 ## Save a book
 
