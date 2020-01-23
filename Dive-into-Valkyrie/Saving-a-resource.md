@@ -1,5 +1,13 @@
 [back to Introduction](Dive-into-Valkyrie)
 
+## Goals
+
+* Understand persistence.
+* Create and save a Book resource.
+* Inspect the database after persisting a resource.
+* Create and save a Page as a member of a Book.
+* Create and save CoverArt associated with a Book and observe its persistence before and after saving the Book.
+
 ----
 # Persistence
 
