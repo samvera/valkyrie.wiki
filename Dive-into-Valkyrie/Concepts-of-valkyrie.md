@@ -12,6 +12,8 @@
 
 * ### Persister
 
+* ### Query service
+
 * ### Indexer
 
 ## Additional resources
