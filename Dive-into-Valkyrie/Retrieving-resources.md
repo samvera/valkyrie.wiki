@@ -1,5 +1,15 @@
 [back to Introduction](Dive-into-Valkyrie)
 
+## Goals
+
+* Using a query service:
+  * Find a resource by its ID.
+  * Find a resource by an alternate ID.
+  * Find all resources of a specific model.
+  * Find all members of a parent resource, and the parent of a member resource.
+* Understand other relationships.
+* Understand custom queries.
+
 ----
 
 Reference: [Valkyrie Query Documentation](https://github.com/samvera/valkyrie/wiki/Queries) | [Valkyrie Custom Query Documentation](https://github.com/samvera/valkyrie/wiki/Queries#custom-queries) | [postgres query_service](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/persistence/postgres/query_service.rb) | [shared specs](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/specs/shared_specs/queries.rb)
