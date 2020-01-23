@@ -16,50 +16,40 @@ config.autoload_paths += Dir[Rails.root.join("app", "resources", "*")]
 
 ## Defining resources
 
-The following resources will be used throughout the tutorial.  The examples below are annotated with comments to describe some common attribute types and modifiers.
+The following resources will be used throughout the tutorial.  
 
-Edit app/resources/book.rb to contain the following:
+Create the directory `app/resources` inside your project directory.  Edit `app/resources/book.rb` to contain the following:
 ```
 # frozen_string_literal: true
 class Book < Valkyrie::Resource
-  attribute :alternate_ids, Valkyrie::Types::Array     
-  # Array - allows duplicate values
-              .of(Valkyrie::Types::ID)                 
-              #   .of - expects values of type Valkyrie ID
-  attribute :title, Valkyrie::Types::Set               
-  # Set - de-duplicate values
-              .of(Valkyrie::Types::String)             
-              #   .of - expects values of type String
-              .meta(ordered: true)                     
-              #   .meta(ordered) - maintains order
-  attribute :author, Valkyrie::Types::Set
-              .of(Valkyrie::Types::Strict::String)     
-              # by using Strict, raises an error if any value is not a String
+  attribute :alternate_ids, Valkyrie::Types::Array
+              .of(Valkyrie::Types::ID)
+  attribute :title, Valkyrie::Types::Set
+              .of(Valkyrie::Types::String)
               .meta(ordered: true)
-  attribute :series, Valkyrie::Types::Strict::String   
-  # by using Strict, raises an error if value is not a String
+  attribute :author, Valkyrie::Types::Set
+              .of(Valkyrie::Types::Strict::String)
+              .meta(ordered: true)
+  attribute :series, Valkyrie::Types::Strict::String  
   attribute :member_ids, Valkyrie::Types::Array
               .of(Valkyrie::Types::ID).optional
   attribute :cover_art, Valkyrie::Types::Array
               .of(CoverArt)                            
-              #   .of - expects instances of CoverArt as the value
 end
 ```
 
-NOTES:
-* `alternate_ids` and `member_ids` are special names that are part of the query service API.  More on these in [Retrieving resources].
-* Restricting `cover_art` to type `CoverArt` allows the cover art resources to be stored with a book resource instead of as a separate entity.  More on this in [Saving a resource].
-
+Edit `app/resources/page.rb` to contain:
 ```
 # frozen_string_literal: true
 class Page < Valkyrie::Resource
   attribute :alternate_ids, Valkyrie::Types::Array.of(Valkyrie::Types::ID)
-  attribute :page_num, Valkyrie::Types::String          # single value that is expected to be a String
+  attribute :page_num, Valkyrie::Types::String          
   attribute :structure, Valkyrie::Types::Strict::String
   attribute :image_id, Valkyrie::Types::ID              # ID of stored file for image
 end
 ```
 
+Edit `app/resources/cover_art.rb` to contain:
 ```
 # frozen_string_literal: true
 class CoverArt < Valkyrie::Resource
@@ -68,6 +58,25 @@ class CoverArt < Valkyrie::Resource
   attribute :image_id, Valkyrie::Types::ID
 end
 ```
+
+Attribute types:
+* `Valkyrie::Types::Array` allows multiple values, including duplicates.  Examples above: `Book.alternate_ids`, `Book.cover_art`
+* `Valkyrie::Types::Set` allows multiple values, removing duplicates. Examples above: `Book.author`, `Book.title`
+* `Valkyrie::Types::ID` internal identifier used to link Valkyrie resources.  Examples above: `Page.image_id`, `CoverArt.image_id`
+* `Valkyrie::Types::String` single value that is expected to be a string
+* `Strict` in a type declaration causes an error to be raised when a value doesn't match the specified type.  Example: `Book.series` is declared as `Valkyrie::Types::Strict::String`
+
+Attribute modifiers:
+* `.of`: declares the expected type of the elements of a multi-valued attribute.  examples above: `Book.alternate_ids` is an array of `Valkyrie::Types::ID`.  `Book.title` is a set of `Valkyrie::Types::String`.  `Book.cover_art` is an array of `CoverArt` resources.
+* `.meta(ordered: true)` maintains order
+
+NOTES:
+* `alternate_ids` and `member_ids` are special names that are part of the query service API.  More on these in [Retrieving resources].
+* Defining `cover_art` as type `CoverArt` allows the cover art resources to be stored with a book resource instead of as a separate entity.  More on this in [Saving a resource].
+
+
+
+
 
 ### SPOTCHECK
 
