@@ -6,7 +6,7 @@
 
 * **metadata adapter**
     * provides access to persister and query service for a datasource (e.g. postgres, solr, etc.)  See definitions for persister and query service under [Saving a resource] and [Retrieving resources], respectively.
-    
+
 ## Set up app to use Postgres adapter
 
 Create/Edit `config/initializers/valkyrie.rb` and add...
@@ -17,8 +17,6 @@ Valkyrie::MetadataAdapter.register(
   :postgres
 )
 ```
-
-NOTE: If you are also using the solr adapter, you can add a registration for it here as well.
 
 ## Set up quick access to persister and query service
 
