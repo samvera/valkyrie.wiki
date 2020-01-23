@@ -1,5 +1,11 @@
 [back to Introduction](Dive-into-Valkyrie)
 
+## Goals
+
+* Configure the application to use the Valkyrie Postgres metadata adapter.
+* Define application-specific reference methods for the Postgres `persister` and `query_service` methods.
+* Test these reference methods.
+
 ----
 
 **Terminology**
