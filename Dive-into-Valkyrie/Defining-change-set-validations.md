@@ -1,5 +1,11 @@
 [back to Introduction](Dive-into-Valkyrie)
 
+## Goals
+
+* Understand validations with Change Sets.
+* Introduce validations into the Book Change Set.
+* Define a custom validator.
+
 ----
 
 Reference: [ActiveRecord validations](https://guides.rubyonrails.org/active_record_validations.html)
@@ -13,13 +19,13 @@ Supports validations through ActiveModel validations. Not all ActiveRecord valid
 
 example book change set with validations in app/change_sets/book_change_set.rb
 ```
-# frozen_string_literal: true 
-class BookChangeSet < Valkyrie::ChangeSet 
-  property :title, multiple: true, required: true 
-  property :author, multiple: true, required: true 
-  property :series, multiple: false, required: false 
-  property :member_ids, multiple: true, required: false 
- 
+# frozen_string_literal: true
+class BookChangeSet < Valkyrie::ChangeSet
+  property :title, multiple: true, required: true
+  property :author, multiple: true, required: true
+  property :series, multiple: false, required: false
+  property :member_ids, multiple: true, required: false
+
   validates :title, :author, presence: true
   validates_with SeriesValidator
 end

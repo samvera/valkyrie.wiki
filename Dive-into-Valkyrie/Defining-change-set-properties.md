@@ -1,5 +1,11 @@
 [back to Introduction](Dive-into-Valkyrie)
 
+## Goals
+
+* Understand property definitions in ChangeSets.
+* Define a Change Set for a Book resource.
+* Define a Change Set for a Page resource.
+
 ----
 
 ## Properties
@@ -16,22 +22,22 @@
 
 example book change set in app/change_sets/book_change_set.rb
 ```
-# frozen_string_literal: true 
-class BookChangeSet < Valkyrie::ChangeSet 
-  property :title, multiple: true, required: true 
-  property :author, multiple: true, required: true 
-  property :series, multiple: false, required: false 
-  property :member_ids, multiple: true, required: false 
+# frozen_string_literal: true
+class BookChangeSet < Valkyrie::ChangeSet
+  property :title, multiple: true, required: true
+  property :author, multiple: true, required: true
+  property :series, multiple: false, required: false
+  property :member_ids, multiple: true, required: false
 end
 ```
 
 example page change set in app/change_sets/page_change_set.rb
 ```
-# frozen_string_literal: true 
-class PageChangeSet < Valkyrie::ChangeSet 
-  property :page_num, multiple: false, required: true 
-  property :structure, multiple: false, required: false 
-  property :image, multiple: false, required: false 
+# frozen_string_literal: true
+class PageChangeSet < Valkyrie::ChangeSet
+  property :page_num, multiple: false, required: true
+  property :structure, multiple: false, required: false
+  property :image, multiple: false, required: false
 end
 ```
 
