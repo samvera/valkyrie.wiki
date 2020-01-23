@@ -86,60 +86,74 @@ NOTES:
 
 ### SPOTCHECK
 
-Run the following in `bundle exec rails console` to confirm resources are working as expected...
+Run the following in a new rails console to confirm resources are working as expected.
 
 #### Create a resource and test assigning expected and unexpected types
 
 Create a new book.
 ```
-book = Book.new
+> book = Book.new
 ```
 
 Try assigning Integers to String typed attributes.
 ```
-book.title = 1   # 1
-book.title       # [1] - continues to be an integer even thought title is defined as a String
+> book.title = 1   
+ => 1
+> book.title       
+ => [1] - continues to be an integer even thought title is defined as a String
 ```
 
-Try assigning Integers to Strict::Sting typed attributes
+Try assigning Integers to Strict::String typed attributes like author and series.
 ```
-# author and series use Strict typing, so they raise an exception if they aren't Strings
-book.author = 2  # Dry::Types::ConstraintError (2 violates constraints (type?(String, 2) failed))
-book.series = 3  # Dry::Types::ConstraintError (3 violates constraints (type?(String, 3) failed))
+> book.author = 2  
+ => Dry::Types::ConstraintError (2 violates constraints (type?(String, 2) failed))
+> book.series = 3  
+ => Dry::Types::ConstraintError (3 violates constraints (type?(String, 3) failed))
 ```
 
 Now set values as expected to give us a good resource to work with.  We'll see more on enforcing types and other validations in [Understanding Change Sets] and [Testing change set validations].
 ```
-# make all the values to be as expected
-book.alternate_ids = 'b1'           # "b1"
-book.alternate_ids                  # [#<Valkyrie::ID:... @id="b1">]
-book.title = "Sorcerer's Stone"     # "Sorcerer's Stone"
-book.title                          # ["Sorcerer's Stone"]
-book.title << "Philosopher's Stone" # ["Sorcerer's Stone", "Philosopher's Stone"]
-book.author = "J. K. Rowling"       # "J. K. Rowling"
-book.author                         # ["J. K. Rowling"]
-book.series = "Harry Potter"        # "Harry Potter"
-book.series                         # "Harry Potter"
+> book.alternate_ids = 'b1'           
+ => "b1"
+> book.alternate_ids                  
+ => [#<Valkyrie::ID:... @id="b1">]
+> book.title = "Sorcerer's Stone"     
+ => "Sorcerer's Stone"
+> book.title                          
+ => ["Sorcerer's Stone"]
+> book.title << "Philosopher's Stone"
+ => ["Sorcerer's Stone", "Philosopher's Stone"]
+> book.author = "J. K. Rowling"       
+ => "J. K. Rowling"
+> book.author                         
+ => ["J. K. Rowling"]
+> book.series = "Harry Potter"        
+ => "Harry Potter"
+> book.series                         
+ => "Harry Potter"
 ```
 
 #### Create resources and assign them as members of another resource
 
 Create a couple of pages with expected values.
 ```
-page1 = Page.new
-page1.alternate_ids = 'p1'          # "p1"
-page1.page_num = 1                  # 1
-page1.structure = "title page"      # "title page"
+> page1 = Page.new
+> page1.alternate_ids = 'p1'          
+ => "p1"
+> page1.page_num = 1                  
+ => 1
+> page1.structure = "title page"      
+ => "title page"
 
-page2 = Page.new
-page2.alternate_ids = 'p2'
-page2.page_num = 2
-page2.structure = "copyright page"
+> page2 = Page.new
+> page2.alternate_ids = 'p2'
+> page2.page_num = 2
+> page2.structure = "copyright page"
 
-page3 = Page.new
-page3.alternate_ids = 'p3'
-page3.page_num = 3
-page3.structure = "introduction"
+> page3 = Page.new
+> page3.alternate_ids = 'p3'
+> page3.page_num = 3
+> page3.structure = "introduction"
 ```
 
 Next we will make the pages members of the book.  Normally, you would save the pages before making then a member of another resource.  As a side effect of saving, an id will be assigned to the pages.  Since we haven't talked about saving yet, I am going to assign an id.  For some persistence adapters, this will be fine.  They'll just use the assigned id.  But for others, like postgres, they have there own way of assigning ids and you shouldn't assign them ahead of a save.  
@@ -150,21 +164,26 @@ You can assign `alternate_ids` if an attribute for `alternate_ids` is defined in
 
 IDs are assigned here only to demonstrate how `member_ids` works.
 ```
-page1.id = "page_1"          # "page_1"
-page1.id                     # #<Valkyrie::ID:... @id="page_1">
-page2.id = "page_2"
-page3.id = "page_3"
+> page1.id = "page_1"          
+  => "page_1"
+> page1.id                     
+ => #<Valkyrie::ID:... @id="page_1">
+> page2.id = "page_2"
+> page3.id = "page_3"
 ```
 
 Assigning member_ids allow operators similar to those supported by Arrays.  
 ```
-book.member_ids = page1.id   # #<Valkyrie::ID:... @id="page_1">
-book.member_ids << page2.id  # [#<Valkyrie::ID:... @id="page_1">, #<Valkyrie::ID:... @id="page_2">]
+> book.member_ids = page1.id   
+ => #<Valkyrie::ID:... @id="page_1">
+> book.member_ids << page2.id  
+ => [#<Valkyrie::ID:... @id="page_1">, #<Valkyrie::ID:... @id="page_2">]
 ```
 
 Assign the last page by setting it to the page resource instead of the page resource's id.  Notice that the page resource was coerced to its id.
 ```
-book.member_ids << page3     # [#<Valkyrie::ID:... @id="page_1">, #<Valkyrie::ID:... @id="page_2">, #<Valkyrie::ID:... @id="page_3">]
+> book.member_ids << page3     
+ => [#<Valkyrie::ID:... @id="page_1">, #<Valkyrie::ID:... @id="page_2">, #<Valkyrie::ID:... @id="page_3">]
 ```
 
 #### Create a resource and include the full resource in another resource
@@ -174,41 +193,42 @@ Create a cover art resource for the book.
 First, try creating with the wrong attribute name, in this case `artist` instead of `artists`.  Notice that the value of `artist` is **not** used in the resource, and the value of `artists` is an empty array.
 
 ```
-cover_art = CoverArt.new(alternate_ids: 'ca1', artist: 'Mary GrandPré')
-# #<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="ca1">] artists=[] image_id=nil>
+> cover_art = CoverArt.new(alternate_ids: 'ca1', artist: 'Mary GrandPré')
+ => #<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="ca1">] artists=[] image_id=nil>
 ```
 
 Now, create the cover art resource using the correct attribute name for `artists`.  Notice that a value is not supplied for `image_id`, so the value is `nil`.
 ```
-cover_art = CoverArt.new(alternate_ids: 'ca1', artists: 'Mary GrandPré')
-# #<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="ca1">] artists=["Mary GrandPré"] image_id=nil>
+> cover_art = CoverArt.new(alternate_ids: 'ca1', artists: 'Mary GrandPré')
+ => #<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="ca1">] artists=["Mary GrandPré"] image_id=nil>
 ```
 
 Let's try and assign the cover art the same way we did member_ids.  Notice that it tries to coerce the cover art's id into an instance of CoverArt and raises an exception when it fails.
 ```
-cover_art.id = 'cover_art1'
-book.cover_art = cover_art.id # Dry::Struct::Error ([CoverArt.new] can't convert Valkyrie::ID into Hash)
+> cover_art.id = 'cover_art1'
+> book.cover_art = cover_art.id
+ => Dry::Struct::Error ([CoverArt.new] can't convert Valkyrie::ID into Hash)
 ```
 
 When correctly setting the cover art on the book resource, the entire object is copied into the book resource.
 ```
-book.cover_art = cover_art
-book.cover_art
-# [#<CoverArt id='cover_art1' internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="ca1">] artists=["Mary GrandPré"] image_id=nil>]
+> book.cover_art = cover_art
+> book.cover_art
+ => [#<CoverArt id='cover_art1' internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="ca1">] artists=["Mary GrandPré"] image_id=nil>]
 ```
 
 One last thing to notice, updating the cover_art resource instance does not update cover_art in the book.
 ```
-cover_art.artists += ["Kazu Kibuishi", "Brian Selznick"] # ["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"]
-book.cover_art
-# [#<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="cv1">] artists=["Mary GrandPré"] image_id=nil>]
+> cover_art.artists += ["Kazu Kibuishi", "Brian Selznick"] # ["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"]
+> book.cover_art
+ => [#<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="cv1">] artists=["Mary GrandPré"] image_id=nil>]
 ```
 
 To update cover_art in the book...
 ```
-book.cover_art.first.artists += ["Kazu Kibuishi", "Brian Selznick"] # ["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"]
-book.cover_art
-# [#<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="cv1">] artists=["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"] image_id=nil>]
+> book.cover_art.first.artists += ["Kazu Kibuishi", "Brian Selznick"] # ["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"]
+> book.cover_art
+ => [#<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="cv1">] artists=["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"] image_id=nil>]
 ```
 
 Advanced exercise: How to update a specific cover_art resource saved in the book's Array of cover_art resources?
