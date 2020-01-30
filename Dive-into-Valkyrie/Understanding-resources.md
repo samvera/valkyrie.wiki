@@ -4,7 +4,9 @@
 
 * Configure autoloading for resources for this app.
 * Define three custom resources (Book, Page, and CoverArt).
-* Test custom resources.
+* Test attribute type assignments in custom resources.
+* Understand `id` vs. `alternate_ids`.
+* Test relationships between resources.
 
 ----
 
@@ -14,11 +16,13 @@ Valkyrie resources take the place of ActiveRecord::Models.  A resource defines t
 
 ## Add autoload for resources
 
-Edit `config/application.rb` and add the following line around line 14, inside the ValkyriePgDemo module and Application class:
+Edit `config/application.rb` and under the line `config.load_defaults 5.2` inside the ValkyriePgDemo module and Application class definition, add the following:
 
 ```
-config.autoload_paths += Dir[Rails.root.join("app", "resources", "*")]
+config.autoload_paths += Dir[Rails.root.join("app", "resources", "**", "*.rb")]
 ```
+
+This configures the application to autoload all resources, which we will define in the following section, on startup.
 
 ## Defining resources
 
@@ -80,13 +84,9 @@ NOTES:
 * `alternate_ids` and `member_ids` are special names that are part of the query service API.  More on these in [Retrieving resources].
 * Defining `cover_art` as type `CoverArt` allows the cover art resources to be stored with a book resource instead of as a separate entity.  More on this in [Saving a resource].
 
+### Creating and testing resources and relationships
 
-
-
-
-### SPOTCHECK
-
-Run the following in a new rails console to confirm resources are working as expected.
+Run the following in a new rails console (`bundle exec rails console`) to confirm resources are working as expected.
 
 #### Create a resource and test assigning expected and unexpected types
 
@@ -99,11 +99,14 @@ Try assigning Integers to String typed attributes.
 ```
 > book.title = 1   
  => 1
-> book.title       
- => [1] - continues to be an integer even thought title is defined as a String
+ > book.title.first.class
+ => Fixnum
 ```
 
-Try assigning Integers to Strict::String typed attributes like author and series.
+Note that `book.title` is a Fixnum even though the `title` attribute is defined as a String.  This is because basic attribute types indicate the type of value expected for a given attribute, but do not enforce type restrictions.  See [dry-types example usage documentation](https://dry-rb.org/gems/dry-types/1.2/#example-usage) for more information.
+
+Next, try assigning an Integer value to Strict::String typed attributes like author and series.
+
 ```
 > book.author = 2  
  => Dry::Types::ConstraintError (2 violates constraints (type?(String, 2) failed))
@@ -156,13 +159,14 @@ Create a couple of pages with expected values.
 > page3.structure = "introduction"
 ```
 
-Next we will make the pages members of the book.  Normally, you would save the pages before making then a member of another resource.  As a side effect of saving, an id will be assigned to the pages.  Since we haven't talked about saving yet, I am going to assign an id.  For some persistence adapters, this will be fine.  They'll just use the assigned id.  But for others, like postgres, they have there own way of assigning ids and you shouldn't assign them ahead of a save.  
+Next we will make the pages members of the book.  Normally, you would save the pages before making them a member of another resource.  As a side effect of saving, an id will be assigned to the pages.  
 
-As a general good practice, DON'T assign ids.
+Note that in the example below, we are assigning an id to the page.  For some persistence adapters, this will be fine and they will use the assigned id.  But for others, like Postgres, they have their own way of assigning ids to address defined behaviors in the adapter's data backing such as [primary key constraints](https://www.postgresqltutorial.com/postgresql-primary-key/), and so it is appropriate to delegate this action to the adapter on save.
+
+**As a general good practice, _DON'T_ assign ids.**  We assign ids in the example below only to demonstrate how `member_ids` works.
 
 You can assign `alternate_ids` if an attribute for `alternate_ids` is defined in the resource definition.  As an example, [Hyrax](https://github.com/samvera/hyrax) uses alternate ids to hold the GUIDs created separately by the Hyrax system and which are used as part of the URL for accessing items.
 
-IDs are assigned here only to demonstrate how `member_ids` works.
 ```
 > page1.id = "page_1"          
   => "page_1"
@@ -172,7 +176,7 @@ IDs are assigned here only to demonstrate how `member_ids` works.
 > page3.id = "page_3"
 ```
 
-Assigning member_ids allow operators similar to those supported by Arrays.  
+Assigning `member_ids` allow operators similar to those supported by Arrays.  
 ```
 > book.member_ids = page1.id   
  => #<Valkyrie::ID:... @id="page_1">
@@ -190,7 +194,7 @@ Assign the last page by setting it to the page resource instead of the page reso
 
 Create a cover art resource for the book.
 
-First, try creating with the wrong attribute name, in this case `artist` instead of `artists`.  Notice that the value of `artist` is **not** used in the resource, and the value of `artists` is an empty array.
+First, try creating with the wrong attribute name, in this case `artist` instead of `artists`.  Notice that the value of `artist` is **not** used in the resource, and the value of `artists` is an empty array.  
 
 ```
 > cover_art = CoverArt.new(alternate_ids: 'ca1', artist: 'Mary GrandPré')
@@ -217,22 +221,29 @@ When correctly setting the cover art on the book resource, the entire object is 
  => [#<CoverArt id='cover_art1' internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="ca1">] artists=["Mary GrandPré"] image_id=nil>]
 ```
 
-One last thing to notice, updating the cover_art resource instance does not update cover_art in the book.
+One last thing to notice, updating the cover_art resource also updates cover_art in the book.
 ```
-> cover_art.artists += ["Kazu Kibuishi", "Brian Selznick"] # ["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"]
+> cover_art.artists += ["Kazu Kibuishi", "Brian Selznick"]
+# ["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"]
+
 > book.cover_art
- => [#<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="cv1">] artists=["Mary GrandPré"] image_id=nil>]
+ => [#<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil
+ new_record=true alternate_ids=[#<Valkyrie::ID:... @id="cv1">]
+ artists=["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"] image_id=nil>]
 ```
 
-To update cover_art in the book...
+Reflected in the book...
 ```
-> book.cover_art.first.artists += ["Kazu Kibuishi", "Brian Selznick"] # ["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"]
 > book.cover_art
- => [#<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="cv1">] artists=["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"] image_id=nil>]
+ => [#<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil
+new_record=true alternate_ids=[#<Valkyrie::ID:0x007fa7ef72bf20 @id="ca1">]
+artists=["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"] image_id=nil>]
+
+> book.cover_art.first.artists
+ => ["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"]
 ```
 
-Advanced exercise: How to update a specific cover_art resource saved in the book's Array of cover_art resources?
-
+Potential advanced exercise: How would you update a specific cover_art resource saved in the book's Array of cover_art resources?
 
 ----
 
