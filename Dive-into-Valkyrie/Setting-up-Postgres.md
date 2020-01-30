@@ -11,9 +11,13 @@
 
 ## Installing Postgres
 
-Installation of postgres is outside the scope of this tutorial.  For mac, you might want to check out [Install Postgres with Homebrew](https://wiki.postgresql.org/wiki/Homebrew).
+Installation of Postgres is outside the scope of this tutorial.  
 
-TODO: Perhaps someone can add a link for windows and other platforms.
+Below are some suggested resources for installing Postgres locally:
+
+* Mac - [Install Postgres with Homebrew](https://wiki.postgresql.org/wiki/Homebrew).
+* Windows - [Running and Installing Postgres on Native Windows](https://wiki.postgresql.org/wiki/Running_%26_Installing_PostgreSQL_On_Native_Windows)
+* Linux (select your distribution from the top of the linked article) - [Postgres Linux downloads](https://www.postgresql.org/download/linux/)
 
 ## Create the database and user
 
