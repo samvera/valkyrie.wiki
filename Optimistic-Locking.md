@@ -43,6 +43,7 @@ If at any point an external process introduces conflicting updates, an error ref
 ```
 # Create a resource
 resource = MyLockingResource.new(title: "test title 1")
+resource = Valkyrie.config.metadata_adapter.persister.save(resource: resource)
 
 # Create a change set for the resource
 change_set = MyChangeSet.new(resource)
