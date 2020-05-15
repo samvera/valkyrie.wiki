@@ -12,7 +12,7 @@ Resource & MyChangeSet Declaration
       attribute : page_number, Valkyrie::Types::Set
     end
     class MyChangeSet < Valkyrie::ChangeSet
-      self.fields = [:page_number]
+      property :page_number
       validates :page_number, presence: true
     end
 
