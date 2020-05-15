@@ -9,7 +9,7 @@ For more general info on change tracking, see [Reform's dirty tracking documenta
 Resource & MyChangeSet Declaration
 ```ruby
     class Resource < Valkyrie::Resource
-      attribute : page_number, Valkyrie::Types::Set
+      attribute: page_number, Valkyrie::Types::Set
     end
     class MyChangeSet < Valkyrie::ChangeSet
       property :page_number
