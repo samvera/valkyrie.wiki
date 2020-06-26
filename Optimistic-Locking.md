@@ -70,4 +70,4 @@ twice_updated_resource = change_set_persister.save(change_set: second_change_set
 ### Implementation Notes
 * Minimizing the time between loading an object and modifying it will reduce the possibility of `Valkyrie::Persistence::StaleObjectError` happening.
 * One way to gracefully recover from `Valkyrie::Persistence::StaleObjectError` is to rescue the error, reload the resource being updated, and try to apply the updates to the resource.
-* To avoid conflicts between metadata updates (typically user-initiated) and file-processing updates (often done in background jobs), some implementations use a `FileSet` resource to hold metadata about files associated with a resource.
+* To avoid conflicts between metadata updates (typically user-initiated) and file-processing updates (often done in background jobs), some implementations use a `FileSet` resource (attached as members to the metadata resource) to hold metadata about files associated with a resource.
