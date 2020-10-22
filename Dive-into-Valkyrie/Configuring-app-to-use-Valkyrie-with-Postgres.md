@@ -11,7 +11,7 @@
 **Terminology**
 
 * **metadata adapter**
-    * provides access to persister and query service for a datasource (e.g. postgres, solr, etc.)  See definitions for persister and query service under [Saving a resource] and [Retrieving resources], respectively.
+    * provides access to persister and query service for a datasource (e.g. postgres, solr, etc.)  See definitions for persister and query service under [[Saving a resource]] and [Retrieving resources], respectively.
 
 ## Set up app to use Postgres adapter
 

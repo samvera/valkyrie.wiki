@@ -16,13 +16,14 @@ Reference: [Valkyrie Query Documentation](https://github.com/samvera/valkyrie/wi
 
 **Terminology**
 
-* **query service**
-    * provides methods for finding resources
-    * code example of [postgres query_service](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/persistence/postgres/query_service.rb) for an example implementation of a query service
-    * see [shared specs](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/specs/shared_specs/queries.rb) for tests demonstrating expected function of query service methods
-    * [Valkyrie Query Documentation](https://github.com/samvera/valkyrie/wiki/Queries) for the list of queries supported by all adapters
-* **custom query**
-    * additional query methods written in your app following the [custom query pattern](#custom-queries) that are not part of the [standard set of queries](#List-of-all-standard-query-methods)
+* **query service** - provides methods for the [standard set of queries](#List-of-all-standard-query-methods) for finding resources
+* **custom query** - additional query methods written in your app following the [custom query pattern](#custom-queries) that are not part of the standard set of queries 
+
+**Characteristics**
+* code example of [postgres query_service](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/persistence/postgres/query_service.rb) for an example implementation of a query service
+* code examples of [shared specs for queries](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/specs/shared_specs/queries.rb) tests demonstrating expected function of query service methods
+* see [Valkyrie Query Documentation](https://github.com/samvera/valkyrie/wiki/Queries) for the list of queries supported by all adapters
+
 
 All the examples in this section assume that you completed the examples under [[Saving a resource]].  If you went beyond the examples, you may see additional results beyond those shown for each example.
 
@@ -30,7 +31,7 @@ All the examples in this section assume that you completed the examples under [[
 
 To find the book by its id, you can either pass the string representation of the ID or the instance of `Valkyrie::ID`.
 
-Substitute the actual id assigned during [Saving a resource] for _AN_ID_ASSIGNED_BY_POSTGRES_.
+Substitute the actual id assigned during [[Saving a resource] for _AN_ID_ASSIGNED_BY_POSTGRES_.
 ```ruby
 > book = ValkyriePgDemo.pg_query_service.find_by(id: '_AN_ID_ASSIGNED_BY_POSTGRES_')
 > book.id

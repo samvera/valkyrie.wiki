@@ -20,12 +20,12 @@ Reference: [Valkyrie Persistence Documentation](https://github.com/samvera/valky
 
 **Terminology**
 
-* **persister**
-    * provides methods for saving resources
-    * resources are passed to the persister
-    * code example of a [postgres persister](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/persistence/postgres/persister.rb)
-    * code example of [shared specs/persister](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/specs/shared_specs/persister.rb) tests demonstrating expected function of persister methods
-    * see [Valkyrie Query Documentation](https://github.com/samvera/valkyrie/wiki/Queries) for the list of queries supported by all adapters
+* **persister** - provides methods for saving resources
+
+**Characteristics**
+* resources are passed to the persister
+* code example of a [postgres persister](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/persistence/postgres/persister.rb)
+* code example of [shared specs for persisters](https://github.com/samvera/valkyrie/blob/v2.0.0/lib/valkyrie/specs/shared_specs/persister.rb) tests demonstrating expected function of persister methods
 
 ## Save a book
 
@@ -63,7 +63,7 @@ Note that the `saved_book` object now contains all of the attributes of the `boo
  => ["Free Fall"]
 ```
 
-Record the value of `saved_book.id.to_s`.  You will use this in [Retrieving resources].
+Record the value of `saved_book.id.to_s`.  You will use this in [[Retrieving resources]].
 
 ### What happens in the database?
 
@@ -93,11 +93,11 @@ c1a6dacf-a41f-4a04-ab71-af2ebf090e23 | {"title": ["Free Fall"], "author": ["Robe
 
 NOTES:
 * In general, attributes without values are not saved in the `metadata` json.  In this case, `member_ids` was not included.  Arrays and Sets are an empty array if they do not have values.
-* IDs are examples only.  Record the actual id after saving using `saved_book.id.to_s` for use in [Retrieving resources](Retrieving-resources).
+* IDs are examples only.  Record the actual id after saving using `saved_book.id.to_s` for use in [[Retrieving resources]].
 
 ### FAILURE - Setting id before saving
 
-Recall from [Creating relationships between resources](Creating-relationships-between-resources), it was stated that best practice is to **not** assign an id prior to saving and to let the datastore create the id during the persistence process.  Try assigning one here to see what happens in postgres if you try to assign an id.
+Recall from [[Creating relationships between resources]], it was stated that best practice is to **not** assign an id prior to saving and to let the datastore create the id during the persistence process.  Try assigning one here to see what happens in postgres if you try to assign an id.
 
 ```ruby
 > book2 = Book.new(id: 'book_2', alternate_ids: 'b2', title: 'Lullaby Town', author: 'Robert Crais', series: 'Elvis Cole/Joe Pike')

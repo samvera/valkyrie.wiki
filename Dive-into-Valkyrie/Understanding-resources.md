@@ -54,7 +54,7 @@ end
 * `Valkyrie::Types::ID` internal identifier used to link Valkyrie resources.  Examples above: `Page.image_id`, `CoverArt.image_id`
 * `Valkyrie::Types::String` single value that is expected to be a string
 * `Strict` in a type declaration causes an error to be raised when a value doesn't match the specified type.  Example: `Book.series` is declared as `Valkyrie::Types::Strict::String`
-* Custom type specifying the expected class (e.g. CoverArt).  Defining `cover_art` as type `CoverArt` causes the cover art resource to be stored with the book resource instead of as a separate entity.  More on this in [Saving a resource](Saving-a-resource).
+* Custom type specifying the expected class (e.g. CoverArt).  Defining `cover_art` as type `CoverArt` causes the cover art resource to be stored with the book resource instead of as a separate entity.  More on this in [[Saving a resource]].
 
 |  |
 |  ------ |
@@ -76,7 +76,7 @@ end
 * `alternate_ids` -- This is expected to be an `Array` of `Valkyrie::ID`.  This allows for a datasource specific formatted id.  (e.g.numeric for Postgres and UUID for Fedora)
 * `member_ids` --  This is expected to be an `Array` of `Valkyrie::ID`.  It holds the IDs for any resources that are members of this resource.
 
-More on these in [Retrieving resources](Retrieving-resources).
+More on these in [[Retrieving resources]].
 
 ### SPOTCHECK
 
