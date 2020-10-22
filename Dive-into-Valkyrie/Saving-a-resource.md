@@ -157,4 +157,4 @@ postgres=# select * from orm_resources;
 
 ----
 
-[Previous](Understanding-resources) | [Next](Retrieving-resources)
+[Previous](Creating-relationships-between-resources) | [Next](Retrieving-resources)

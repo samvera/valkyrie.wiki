@@ -9,8 +9,9 @@ This is a demo that touches the major concepts of Valkyrie.  It builds a demo ap
 * [[Setting up the demo app]]
 * [[Setting up Postgres]]
 * [[Configuring app to use Valkyrie with Postgres]]
-* [[Understanding resources]]
-  * Defining resources
+* [[Understanding resources]] (Define and test first resource)
+  * [[Defining more resources]]
+  * [[Creating-relationships-between-resources]]
   * [[Saving a resource]]
   * [[Retrieving resources]]
 * [[Understanding change sets]]
