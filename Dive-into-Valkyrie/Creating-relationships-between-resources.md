@@ -27,10 +27,8 @@ You can assign `alternate_ids` if an attribute for `alternate_ids` is defined in
   => "page_1"
 > page1.id                     
  => #<Valkyrie::ID:... @id="page_1">
-> page2 = Page.new
-> page2.id = "page_2"
-> page3 = Page.new
-> page3.id = "page_3"
+> page2 = Page.new(id: "page_2")
+> page3 = Page.new(id: "page_3")
 ```
 
 Assigning `member_ids` allow operators similar to those supported by Arrays.  
@@ -42,11 +40,7 @@ Assigning `member_ids` allow operators similar to those supported by Arrays.
  => [#<Valkyrie::ID:... @id="page_1">]
 > book.member_ids << page2.id  
  => [#<Valkyrie::ID:... @id="page_1">, #<Valkyrie::ID:... @id="page_2">]
-```
-
-Assign the last page by setting it to the page resource instead of the page resource's id.  Notice that the page resource was coerced to its id.
-```
-> book.member_ids << page3     
+> book.member_ids += [page3.id]     
  => [#<Valkyrie::ID:... @id="page_1">, #<Valkyrie::ID:... @id="page_2">, #<Valkyrie::ID:... @id="page_3">]
 ```
 
@@ -55,13 +49,12 @@ Assign the last page by setting it to the page resource instead of the page reso
 Create a cover art resource for the book.
 
 ```
-> cover_art = CoverArt.new(alternate_ids: 'ca1', artists: 'Mary GrandPré')
+> cover_art = CoverArt.new(id: 'cover_art1', alternate_ids: 'ca1', artists: 'Mary GrandPré')
  => #<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="ca1">] artists=["Mary GrandPré"] image_id=nil>
 ```
 
 Let's try and assign the cover art the same way we did member_ids.  Notice that it tries to coerce the cover art's id into an instance of CoverArt and raises an exception when it fails.
 ```
-> cover_art.id = 'cover_art1'
 > book.cover_art = cover_art.id
  => Dry::Struct::Error ([CoverArt.new] can't convert Valkyrie::ID into Hash)
 ```
@@ -75,18 +68,16 @@ When correctly setting the cover art on the book resource, the entire object is 
 
 One last thing to notice, updating the cover_art resource also updates cover_art in the book.
 ```
+> book.cover_art.first.artists # BEFORE the update
+ => ["Mary GrandPré"]
+
 > cover_art.artists += ["Kazu Kibuishi", "Brian Selznick"]
 # ["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"]
 ```
 
 Reflected in the book...
 ```
-> book.cover_art
- => [#<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil
- new_record=true alternate_ids=[#<Valkyrie::ID:... @id="cv1">]
- artists=["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"] image_id=nil>]
-
-> book.cover_art.first.artists
+> book.cover_art.first.artists # AFTER the update
  => ["Mary GrandPré", "Kazu Kibuishi", "Brian Selznick"]
 ```
 
