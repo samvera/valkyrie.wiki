@@ -43,8 +43,8 @@ class Book < Valkyrie::Resource
   attribute :series, Valkyrie::Types::Strict::String  
   attribute :member_ids, Valkyrie::Types::Array
               .of(Valkyrie::Types::ID).optional
-  attribute :cover_art, Valkyrie::Types::Array
-              .of(CoverArt)                            
+  # attribute :cover_art, Valkyrie::Types::Array
+  #             .of(CoverArt)                            
 end
 ```
 
@@ -55,6 +55,10 @@ end
 * `Valkyrie::Types::String` single value that is expected to be a string
 * `Strict` in a type declaration causes an error to be raised when a value doesn't match the specified type.  Example: `Book.series` is declared as `Valkyrie::Types::Strict::String`
 * Custom type specifying the expected class (e.g. CoverArt).  Defining `cover_art` as type `CoverArt` allows the cover art resources to be stored with a book resource instead of as a separate entity.  More on this in [Saving a resource].
+
+|  |
+|  ------ |
+| ![info_16](https://cloud.githubusercontent.com/assets/6855473/13064438/c4b95c44-d420-11e5-923b-10cd3b1091e7.png) CoverArt is commented out because we haven't defined it yet. | 
 
 |  |
 |  ------ |
@@ -90,7 +94,7 @@ Try assigning Integers to String typed attributes.
 > book.title = 1   
 => 1
 > book.title.first.class
-=> Fixnum
+=> Integer
 ```
 
 Note that `book.title` is a Fixnum even though the `title` attribute is defined as a String.  This is because basic attribute types indicate the type of value expected for a given attribute, but do not enforce type restrictions.  See [dry-types example usage documentation](https://dry-rb.org/gems/dry-types/1.2/#example-usage) for more information.

@@ -31,6 +31,26 @@ class CoverArt < Valkyrie::Resource
 end
 ```
 
+Edit `app/resources/book.rb` and uncomment `attribute :cover_art` so that the file contains:
+```
+# frozen_string_literal: true
+class Book < Valkyrie::Resource
+  attribute :alternate_ids, Valkyrie::Types::Array
+              .of(Valkyrie::Types::ID)
+  attribute :title, Valkyrie::Types::Set
+              .of(Valkyrie::Types::String)
+              .meta(ordered: true)
+  attribute :author, Valkyrie::Types::Set
+              .of(Valkyrie::Types::Strict::String)
+              .meta(ordered: true)
+  attribute :series, Valkyrie::Types::Strict::String  
+  attribute :member_ids, Valkyrie::Types::Array
+              .of(Valkyrie::Types::ID).optional
+  attribute :cover_art, Valkyrie::Types::Array
+              .of(CoverArt)                            
+end
+```
+
 ### SPOTCHECK
 
 Run the following in a new rails console (`bundle exec rails console`) to confirm resources are working as expected.
