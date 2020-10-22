@@ -1,7 +1,6 @@
 Applications that use Valkyrie
 
 * [Bulwark](https://github.com/upenn-libraries/bulwark) (UPenn) 
-* [CHO](https://github.com/psu-libraries/cho) (Penn State)
 * [Charon](https://github.com/NEU-Libraries/charon) (Northeastern)
 * Duke Digital Repository 2.0 (Duke)
 * [Figgy](https://github.com/pulibrary/figgy) (Princeton)
