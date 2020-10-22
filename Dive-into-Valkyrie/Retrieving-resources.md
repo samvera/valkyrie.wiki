@@ -82,6 +82,10 @@ To find all books, get all resources for a model.
 
 `member_ids` is a special attribute name which the query service knows about.  There are methods defined to retrieve members and their parents.
 
+|   |
+| - |
+| ![warning_16](https://cloud.githubusercontent.com/assets/6855473/13064698/3f110292-d423-11e5-9769-65c0d1e7d41d.png) If you've been playing around a bit, your objects for book and page may not have membership as expected.  You can look in the database for book with members.  Use `find_by(id:)` described above to set book.  You can do something similar for page. |
+
 ```ruby
 > child_pages = ValkyriePgDemo.pg_query_service.find_members(resource: book)
 > child_pages.each { |p| puts("class: #{p.class}    page_num: #{p.page_num}    structure: #{p.structure}") }
