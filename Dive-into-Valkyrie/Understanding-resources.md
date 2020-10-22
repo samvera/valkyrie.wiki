@@ -19,10 +19,10 @@ Valkyrie resources take the place of ActiveRecord::Models.  A resource defines t
 Edit `config/application.rb` and under the line `config.load_defaults 5.2` inside the ValkyriePgDemo module and Application class definition, add the following:
 
 ```
-config.autoload_paths += Dir[Rails.root.join("app", "resources", "**", "*.rb")]
+config.autoload_paths += %W(#{config.root}/app)
 ```
 
-This configures the application to autoload all resources, which we will define in the following section, on startup.
+This configures the application to autoload from all directories under the `app` directory.
 
 ## Defining resources
 
@@ -76,9 +76,12 @@ Attribute types:
 * `Valkyrie::Types::String` single value that is expected to be a string
 * `Strict` in a type declaration causes an error to be raised when a value doesn't match the specified type.  Example: `Book.series` is declared as `Valkyrie::Types::Strict::String`
 
+| ![info_16](https://cloud.githubusercontent.com/assets/6855473/13064438/c4b95c44-d420-11e5-923b-10cd3b1091e7.png) | NOTE: If an attribute is defined with a Strict type, a value of that type is required.  To allow for a nil value, append `.optional` after the type declaration. | 
+
 Attribute modifiers:
 * `.of`: declares the expected type of the elements of a multi-valued attribute.  examples above: `Book.alternate_ids` is an array of `Valkyrie::Types::ID`.  `Book.title` is a set of `Valkyrie::Types::String`.  `Book.cover_art` is an array of `CoverArt` resources.
 * `.meta(ordered: true)` maintains order
+* `.optional` allows an attribute to have a `nil` value
 
 NOTES:
 * `alternate_ids` and `member_ids` are special names that are part of the query service API.  More on these in [Retrieving resources].
