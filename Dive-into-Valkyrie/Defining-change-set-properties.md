@@ -21,7 +21,7 @@
 ## Define Change Sets with Properties
 
 example book change set in app/change_sets/book_change_set.rb
-```
+```ruby
 # frozen_string_literal: true
 class BookChangeSet < Valkyrie::ChangeSet
   property :title, multiple: true, required: true
@@ -32,7 +32,7 @@ end
 ```
 
 example page change set in app/change_sets/page_change_set.rb
-```
+```ruby
 # frozen_string_literal: true
 class PageChangeSet < Valkyrie::ChangeSet
   property :page_num, multiple: false, required: true

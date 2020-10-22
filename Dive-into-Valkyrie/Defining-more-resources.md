@@ -11,7 +11,7 @@
 The following resources will be used throughout the tutorial.  
 
 Edit `app/resources/page.rb` to contain:
-```
+```ruby
 # frozen_string_literal: true
 class Page < Valkyrie::Resource
   attribute :alternate_ids, Valkyrie::Types::Array.of(Valkyrie::Types::ID)
@@ -22,7 +22,7 @@ end
 ```
 
 Edit `app/resources/cover_art.rb` to contain:
-```
+```ruby
 # frozen_string_literal: true
 class CoverArt < Valkyrie::Resource
   attribute :alternate_ids, Valkyrie::Types::Array.of(Valkyrie::Types::ID)
@@ -32,7 +32,7 @@ end
 ```
 
 Edit `app/resources/book.rb` and uncomment `attribute :cover_art` so that the file contains:
-```
+```ruby
 # frozen_string_literal: true
 class Book < Valkyrie::Resource
   attribute :alternate_ids, Valkyrie::Types::Array
@@ -57,7 +57,7 @@ Run the following in a new rails console (`bundle exec rails console`) to confir
 
 #### Create a page resource
 
-```
+```ruby
 > page1 = Page.new
 > page1.alternate_ids = 'p1'          
  => "p1"
@@ -71,13 +71,13 @@ Run the following in a new rails console (`bundle exec rails console`) to confir
 
 First, try creating with the wrong attribute name, in this case `artist` instead of `artists`.  Notice that the value of `artist` is **not** used in the resource, and the value of `artists` is an empty array.  
 
-```
+```ruby
 > cover_art = CoverArt.new(alternate_ids: 'ca1', artist: 'Mary GrandPré')
  => #<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="ca1">] artists=[] image_id=nil>
 ```
 
 Now, create the cover art resource using the correct attribute name for `artists`.  Notice that a value is not supplied for `image_id`, so the value is `nil`.
-```
+```ruby
 > cover_art = CoverArt.new(alternate_ids: 'ca1', artists: 'Mary GrandPré')
  => #<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="ca1">] artists=["Mary GrandPré"] image_id=nil>
 ```

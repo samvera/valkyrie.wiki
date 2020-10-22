@@ -18,7 +18,7 @@ Supports validations through ActiveModel validations. Not all ActiveRecord valid
 * **validates_with ClassName[, property: property_name]** - calls **#validate** method in the identified class to determine if the property's value is valid; if no property_name is identified, it is used to validate the change set as a whole
 
 example book change set with validations in app/change_sets/book_change_set.rb
-```
+```ruby
 # frozen_string_literal: true
 class BookChangeSet < Valkyrie::ChangeSet
   property :title, multiple: true, required: true
@@ -32,7 +32,7 @@ end
 ```
 
 example custom validator in app/validators/series_validator.rb
-```
+```ruby
 # frozen_string_literal: true
 class SeriesValidator < ActiveModel::Validator
   # ensure the property exists and is in the controlled vocabulary

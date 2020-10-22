@@ -2,7 +2,7 @@
 
 ## Goals
 
-* Set up a new Rails application with PostGres database backing.
+* Set up a new Rails application with PostGres as the database.
 * Install Valkyrie.
 * Set up `.gitignore` (recommended if committing your demo app to GitHub).
 

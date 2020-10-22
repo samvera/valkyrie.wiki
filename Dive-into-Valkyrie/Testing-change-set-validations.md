@@ -13,7 +13,7 @@ In rails console...
 
 Test validate new resource with change sets
 
-```
+```ruby
 book_cs = BookChangeSet.new(Book.new)
 book_cs.title = "Ender's Game"
 book = book_cs.save
@@ -27,7 +27,7 @@ retrieved_book.title # ['Free Fall']
 ```
 
 test edit existing resource with change sets
-```
+```ruby
 book_cs = BookChangeSet.new(Book.new)
 book_cs.title = "Ender's Game"
 book = book_cs.save

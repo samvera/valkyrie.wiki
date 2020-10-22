@@ -93,11 +93,11 @@ c1a6dacf-a41f-4a04-ab71-af2ebf090e23 | {"title": ["Free Fall"], "author": ["Robe
 
 NOTES:
 * In general, attributes without values are not saved in the `metadata` json.  In this case, `member_ids` was not included.  Arrays and Sets are an empty array if they do not have values.
-* IDs are examples only.  Record the actual id after saving using `saved_book.id.to_s` for use in [Retrieving resources].
+* IDs are examples only.  Record the actual id after saving using `saved_book.id.to_s` for use in [Retrieving resources](Retrieving-resources).
 
 ### FAILURE - Setting id before saving
 
-Recall from [Understanding resources], it was stated that best practice is to **not** assign an id prior to saving and to let the datastore create the id during the persistence process.  Try assigning one here to see what happens in postgres if you try to assign an id.
+Recall from [Creating relationships between resources](Creating-relationships-between-resources), it was stated that best practice is to **not** assign an id prior to saving and to let the datastore create the id during the persistence process.  Try assigning one here to see what happens in postgres if you try to assign an id.
 
 ```ruby
 > book2 = Book.new(id: 'book_2', alternate_ids: 'b2', title: 'Lullaby Town', author: 'Robert Crais', series: 'Elvis Cole/Joe Pike')

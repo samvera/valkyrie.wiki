@@ -29,7 +29,7 @@ This configures the application to autoload from all directories under the `app`
 The following resources will be used throughout the tutorial.  
 
 Create the directory `app/resources` inside your project directory.  Edit `app/resources/book.rb` to contain the following:
-```
+```ruby
 # frozen_string_literal: true
 class Book < Valkyrie::Resource
   attribute :alternate_ids, Valkyrie::Types::Array
@@ -85,12 +85,12 @@ Run the following in a new rails console (`bundle exec rails console`) to confir
 #### Create a resource and test assigning expected and unexpected types
 
 Create a new book.
-```
+```ruby
 > book = Book.new
 ```
 
 Try assigning Integers to String typed attributes.
-```
+```ruby
 > book.title = 1   
 => 1
 > book.title.first.class
@@ -101,7 +101,7 @@ Note that `book.title` is a Fixnum even though the `title` attribute is defined 
 
 Next, try assigning an Integer value to Strict::String typed attributes like author and series.
 
-```
+```ruby
 > book.author = 2  
  => Dry::Types::ConstraintError (2 violates constraints (type?(String, 2) failed))
 > book.series = 3  
@@ -110,7 +110,7 @@ Next, try assigning an Integer value to Strict::String typed attributes like aut
 
 Now set values as expected to give us a good resource to work with.  We'll see more on enforcing types and other validations in [Understanding Change Sets] and [Testing change set validations].
 
-```
+```ruby
 > book.alternate_ids = 'b1'           
  => "b1"
 > book.alternate_ids                  

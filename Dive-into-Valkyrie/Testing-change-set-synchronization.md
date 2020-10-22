@@ -13,7 +13,7 @@
 
 In rails console...
 
-```
+```ruby
 book = Book.new
 book_cs = BookChangeSet.new(book)
 book_cs.changed? # false
