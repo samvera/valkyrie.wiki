@@ -11,11 +11,9 @@
 
 In this step we will make page resources members of the book resource.  Normally, you would save the pages before making them a member of another resource.  As a side effect of saving, an id will be assigned to the pages.  
 
-Note that in the example below, we are assigning an id to the page.  This is only because we have not yet discussed persistance of resources.
-
 |   |
 | - |
-| ![info_16](https://cloud.githubusercontent.com/assets/6855473/13064438/c4b95c44-d420-11e5-923b-10cd3b1091e7.png) **As a general good practice, _DON'T_ assign ids.**  We assign ids in the example below only to demonstrate how `member_ids` works. |
+| ![info_16](https://cloud.githubusercontent.com/assets/6855473/13064438/c4b95c44-d420-11e5-923b-10cd3b1091e7.png) **As a general good practice, _DON'T_ assign ids.**  We assign ids in the example below only to demonstrate how `member_ids` works before we'd discussed persistence of resources which will generate IDs. |
 
 |   |
 | - |
