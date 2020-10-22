@@ -82,9 +82,6 @@ Now, create the cover art resource using the correct attribute name for `artists
  => #<CoverArt id=nil internal_resource="CoverArt" created_at=nil updated_at=nil new_record=true alternate_ids=[#<Valkyrie::ID:... @id="ca1">] artists=["Mary GrandPré"] image_id=nil>
 ```
 
-
-Potential advanced exercise: How would you update a specific cover_art resource saved in the book's Array of cover_art resources?
-
 ----
 
 [Previous](Understanding-resources) | [Next](Creating-relationships-between-resources)
