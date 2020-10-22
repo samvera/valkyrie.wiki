@@ -31,6 +31,10 @@ Reference: [Valkyrie Persistence Documentation](https://github.com/samvera/valky
 
 Run the following in `bundle exec rails console` to save a new book resource...
 
+|   |
+| - |
+| ![warning_16](https://cloud.githubusercontent.com/assets/6855473/13064698/3f110292-d423-11e5-9769-65c0d1e7d41d.png) If you drop in and out of rails console, you will have to recreate some of the objects in this lesson to proceed.  Also, you may see more rows in the table than described if you need to persist a resource multiple times. |
+
 ```ruby
 > book = Book.new(alternate_ids: 'b1', title: 'Free Fall', author: 'Robert Crais', series: 'Elvis Cole/Joe Pike')
 > saved_book = ValkyriePgDemo.pg_persister.save(resource: book)
@@ -63,7 +67,7 @@ Note that the `saved_book` object now contains all of the attributes of the `boo
  => ["Free Fall"]
 ```
 
-Record the value of `saved_book.id.to_s`.  You will use this in [[Retrieving resources]].
+**Record the value of `saved_book.id.to_s`**.  You will use this in [[Retrieving resources]].
 
 ### What happens in the database?
 
@@ -91,9 +95,13 @@ postgres=# select * from orm_resources;
 c1a6dacf-a41f-4a04-ab71-af2ebf090e23 | {"title": ["Free Fall"], "author": ["Robert Crais"], "series": ["Elvis Cole/Joe Pike"], "cover_art": [], "new_record": [true], "alternate_ids": [{"id": "b1"}]} | 2019-12-18 17:06:30.192841 | 2019-12-18 17:06:30.192841 | Book              |
 ```
 
-NOTES:
-* In general, attributes without values are not saved in the `metadata` json.  In this case, `member_ids` was not included.  Arrays and Sets are an empty array if they do not have values.
-* IDs are examples only.  Record the actual id after saving using `saved_book.id.to_s` for use in [[Retrieving resources]].
+|   |
+| - |
+| ![info_16](https://cloud.githubusercontent.com/assets/6855473/13064438/c4b95c44-d420-11e5-923b-10cd3b1091e7.png) In general, attributes without values are not saved in the `metadata` json.  In this case, `member_ids` was not included.  Arrays and Sets are an empty array if they do not have values. |
+
+|   |
+| - |
+| ![warning_16](https://cloud.githubusercontent.com/assets/6855473/13064698/3f110292-d423-11e5-9769-65c0d1e7d41d.png) IDs are examples only.  Record the actual id after saving using `saved_book.id.to_s` for use in [[Retrieving resources]]. |
 
 ### FAILURE - Setting id before saving
 
