@@ -29,4 +29,4 @@ Highly recommend reading Disposable and Reform documentation, starting with Disp
 * **composition** - create a twin from 2 or more model objects which is useful for creating a form gathers data for multiple persistent objects -- defined by Disposable
 * **dirty tracking** - the ability to check if a property within the twin has changed and to check if the twin as a whole has changed
 
-[Previous](Understanding-resources) | [Next](Defining-change-set-properties)
+[Previous](Retrieving-resources) | [Next](Defining-change-set-properties)
