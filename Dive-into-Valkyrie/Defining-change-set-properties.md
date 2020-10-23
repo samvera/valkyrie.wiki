@@ -20,7 +20,7 @@
 
 ## Define Change Sets with Properties
 
-example book change set in app/change_sets/book_change_set.rb
+Create the directory `app/change_sets` inside your project directory. Edit `app/change_sets/book_change_set.rb` to contain the following:
 ```ruby
 # frozen_string_literal: true
 class BookChangeSet < Valkyrie::ChangeSet
@@ -31,7 +31,7 @@ class BookChangeSet < Valkyrie::ChangeSet
 end
 ```
 
-example page change set in app/change_sets/page_change_set.rb
+Edit `app/change_sets/page_change_set.rb` to contain the following:
 ```ruby
 # frozen_string_literal: true
 class PageChangeSet < Valkyrie::ChangeSet

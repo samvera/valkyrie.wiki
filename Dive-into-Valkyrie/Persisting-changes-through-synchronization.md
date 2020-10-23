@@ -54,7 +54,7 @@ pg_persister.save(resource: book) # use persister to save resource after syncing
 book.persisted?                   # true - book was created in the database by the persister
 ```
 
-## Common Gotchas
+## Common GOTCHAS
 
 ### required option not enforced
 

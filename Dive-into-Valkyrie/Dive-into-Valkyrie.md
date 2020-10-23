@@ -18,7 +18,7 @@ This is a demo that touches the major concepts of Valkyrie.  It builds a demo ap
   * [[Defining change set properties]]
   * [[Persisting changes through synchronization]]
   * [[Defining change set validations]]
-  * [[Testing change set validations]]
+  * [[Validating change sets]]
   * [[Using change sets with forms]]
 
 A [completed version of the app](https://github.com/elrayle/valkyrie_pg_demo) built by this tutorial is available. Commits correspond to each of the lessons that create parts of the app.

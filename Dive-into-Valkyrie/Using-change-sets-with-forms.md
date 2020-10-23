@@ -8,4 +8,4 @@ TBA
 
 ----
 
-[Previous](Testing-change-set-validations) | The End
+[Previous](Validating-change-sets) | The End

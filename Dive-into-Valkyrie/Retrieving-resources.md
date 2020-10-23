@@ -114,7 +114,6 @@ You may want to add additional queries beyond the standard set of queries.  Some
 * complex query that can be completed with the standard set of queries and is used in multiple places in the app
 * simple or complex queries that cannot be completed with the standard set of queries.  NOTE: In this case, you will need to implement these queries for each adapter your app supports.
 
-
 ----
 
 [Previous](Saving-a-resource) | [Next](Understanding-change-sets)
