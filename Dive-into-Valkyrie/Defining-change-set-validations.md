@@ -28,6 +28,8 @@ Edit `app/change_sets/book_change_set.rb` and add validations so that the file c
 
 ```ruby
 # frozen_string_literal: true
+require 'validators/series_validator'
+
 class BookChangeSet < Valkyrie::ChangeSet
   property :title, multiple: true, required: true
   property :author, multiple: true, required: true
