@@ -16,7 +16,7 @@ This is a demo that touches the major concepts of Valkyrie.  It builds a demo ap
   * [[Retrieving resources]]
 * [[Understanding change sets]]
   * [[Defining change set properties]]
-  * [[Testing change set synchronization]]
+  * [[Persisting changes through synchronization]]
   * [[Defining change set validations]]
   * [[Testing change set validations]]
   * [[Using change sets with forms]]
