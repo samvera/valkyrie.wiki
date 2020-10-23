@@ -43,4 +43,4 @@ end
 
 ----
 
-[Previous](Understanding-change-sets) | [Next](Testing-change-set-synchronization)
+[Previous](Understanding-change-sets) | [Next](Persisting-changes-through-synchronization)

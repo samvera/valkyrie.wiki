@@ -45,4 +45,4 @@ end
 
 ----
 
-[Previous](Testing-change-set-synchronization) | [Next](Testing-change-set-validations)
+[Previous](Persisting-changes-through-synchronization) | [Next](Testing-change-set-validations)
