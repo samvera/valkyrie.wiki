@@ -1,6 +1,6 @@
 # Model Requirements
 
-Requirements for a model can be seen in https://github.com/samvera-labs/valkyrie/blob/master/lib/valkyrie/specs/shared_specs/resource.rb.
+Requirements for a model can be seen in https://github.com/samvera-labs/valkyrie/blob/main/lib/valkyrie/specs/shared_specs/resource.rb.
 
 A typical model declaration looks like this:
 
@@ -43,7 +43,7 @@ Metadata Adapter instances must respond to two methods, `#persister` and `#query
 
 Persistence in Valkyrie is done by passing an object to a persistence object,
 which has a defined interface (enforced by the [shared
-spec](https://github.com/samvera-labs/valkyrie/blob/master/valkyrie/lib/valkyrie/specs/shared_specs/persister.rb).)
+spec](https://github.com/samvera-labs/valkyrie/blob/main/valkyrie/lib/valkyrie/specs/shared_specs/persister.rb).)
 
 ### Saving an Object
 
