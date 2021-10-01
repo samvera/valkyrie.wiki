@@ -87,5 +87,27 @@ As mentioned in [Persisting-changes-through-synchronization - Common Gotchas](Pe
 
 ### resource attribute with required: true passes validation when missing
 
+Defining required on the property does not impact validations.
+```
+property :title, required: true
+```
+
+```
+changeset.title = nil
+changeset.required? :title # true
+changeset.valid? # true, but would expect it to be false
+```
+
+To validate that a required...
+```
+property :title, required: true
+validates :title, presence: true
+```
+
+```
+changeset.title = nil
+changeset.required? :title # true
+changeset.valid? # false as expected
+```
 
 [Previous](Defining-change-set-validations) | [Next](Using-change-sets-with-forms)
