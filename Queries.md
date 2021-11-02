@@ -127,8 +127,8 @@ class FindByMyQuery
     @query_service = query_service
   end
 
-  def find_by_my_query(:my_property)
-    internal_array = "[\"#{my_property}\"]"
+  def find_by_my_query(my_value)
+    internal_array = "[\"#{my_value}\"]"
     run_query(query, internal_array)
   end
 
@@ -157,6 +157,6 @@ With regards to how this is loaded into the `query_service`, one must add or mod
 
 Now, one can issue the query using the following invocation:
 ```ruby
-query_service.custom_queries.find_by_my_query(my_property: "foo")
+query_service.custom_queries.find_by_my_query("foo")
 ```
 As with the standard queries outlined above, `resource_factory` will ensure that elements in the result set are cast into the appropriate Valkyrie `Resource` Class.
