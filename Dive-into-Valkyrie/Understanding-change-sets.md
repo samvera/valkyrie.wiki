@@ -5,7 +5,7 @@
 * Become familiar with terms and libraries associated with Change Sets.
 ----
 
-References: [Valkyrie Wiki](https://github.com/samvera/valkyrie/wiki/ChangeSets-and-Dirty-Tracking) | [Reform API Documentation](http://trailblazer.to/gems/reform/) | [Reform Code](https://github.com/trailblazer/reform) | [Disposable Code](https://github.com/apotonick/disposable)
+References: [Valkyrie Wiki](https://github.com/samvera/valkyrie/wiki/ChangeSets-and-Dirty-Tracking) | [Reform API Documentation](http://trailblazer.to/2.1/docs/reform.html) | [Reform Code](https://github.com/trailblazer/reform) | [Disposable Code](https://github.com/apotonick/disposable)
 
 ## Purpose
 
