@@ -5,7 +5,7 @@ The type system for models comes from [dry-types](https://dry-rb.org/gems/dry-ty
 The purpose of types is to allow your models to automatically cast attributes to the appropriate type or even fail to instantiate should you give an inappropriate type. Some examples can be found below.
 
 ## Built-in Types
-Consult the dry-types list of [built-in types](https://dry-rb.org/gems/dry-types/1.0/) for the list of standard types, including the typical String, boolean, numeric, datetime, etc. types.  When using in Valkyrie, prefix the type with `Valkyrie::` (e.g., `Types::Integer` becomes `Valkyrie::Types::Integer`).
+Consult the dry-types list of [built-in types](https://dry-rb.org/gems/dry-types/1.0/built-in-types/) for the list of standard types, including the typical String, boolean, numeric, datetime, etc. types.  When using in Valkyrie, prefix the type with `Valkyrie::` (e.g., `Types::Integer` becomes `Valkyrie::Types::Integer`).
 
 ## Optional Types
 
