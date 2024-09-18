@@ -11,8 +11,8 @@
 ## Properties
 * defining a property with the same name will set the property with the value from the resource when the ChangeSet is created AND set the properties value in the matching attribute in the resource when the #sync method is called
 * defining a property with a name not matching an attribute will raise NoMethodError (see virtual option)
-* OPTION **readable** - when true, the value of this property will NOT be read into the twin on creation
-* OPTION **writable** - when true, the value of this property will NOT be written to resource on sync
+* OPTION **readable** - when false, the value of this property will NOT be read into the twin on creation
+* OPTION **writable** - when false, the value of this property will NOT be written to resource on sync
 * OPTION **virtual** - when true, the value of this property will NOT be read into the twin on creation nor written to the resource on sync which is useful when constructing forms to gather complex information for use in coercing values of other properties or as part of the validations
 * OPTION **required** - when true, method **required?(property_name)** returns true which is useful when constructing forms to set a field to required and when running custom validations
 * OPTION **multiple** - when true, method **multiple?(property_name)** returns true which is useful when constructing forms to set a field to allow multiple values and when running custom validations
